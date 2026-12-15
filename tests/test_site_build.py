@@ -122,12 +122,14 @@ class BuildTest(unittest.TestCase):
             failed = html.split('id="form-failed"', 1)[1].split("</p>", 1)[0]
             self.assertIn(f"mailto:{content.CONTACT_TO}", failed)
 
-    def test_nothing_is_loaded_from_another_website(self):
+    def test_nothing_is_loaded_from_another_website_but_the_human_check(self):
         for name in list(PAGES.values()) + list(PRIVACY.values()):
             _, page = self.page(name)
             for tag, attrs in page.tags:
                 for key in ("src",):
                     value = attrs.get(key) or ""
+                    if value == content.TURNSTILE_SCRIPT:
+                        continue
                     self.assertFalse(value.startswith(("http:", "https:", "//")), f"{name}: {value}")
                 if tag == "link" and attrs.get("rel") == "stylesheet":
                     self.assertFalse(attrs["href"].startswith(("http", "//")))
@@ -147,6 +149,48 @@ class BuildTest(unittest.TestCase):
     def test_sitemap_lists_the_four_pages(self):
         sitemap = (self.out / "sitemap.xml").read_text()
         self.assertEqual(len(re.findall(r"<loc>", sitemap)), 4)
+
+    def test_the_numbers_are_printed_in_each_language_and_marked_for_the_live_ones(self):
+        expected = {"en": "40,652", "es": "40.652", "de": "40.652", "it": "40.652"}
+        for lang, name in PAGES.items():
+            with self.subTest(lang=lang):
+                html, page = self.page(name)
+                self.assertEqual(page.all("section", id="numbers")[0]["data-endpoint"],
+                                 content.NUMBERS_ENDPOINT)
+                marked = [a["data-number"] for t, a in page.tags if "data-number" in a]
+                self.assertEqual(marked, list(content.NUMBER_KEYS))
+                self.assertIn(f'data-number="games">{expected[lang]}<', html)
+
+    def test_the_form_carries_the_human_check_in_its_language(self):
+        for lang, name in PAGES.items():
+            with self.subTest(lang=lang):
+                _, page = self.page(name)
+                box = page.all("div", **{"class": "cf-turnstile"})
+                self.assertEqual(box[0]["data-sitekey"], content.TURNSTILE_SITE_KEY)
+                self.assertEqual(box[0]["data-language"], lang)
+                self.assertTrue(page.all("script", src=content.TURNSTILE_SCRIPT))
+
+    def test_the_privacy_pages_do_not_load_the_human_check(self):
+        for name in PRIVACY.values():
+            _, page = self.page(name)
+            self.assertFalse(page.all("script", src=content.TURNSTILE_SCRIPT))
+
+
+class BuildForTestsTest(unittest.TestCase):
+    """The browser tests build the site against a stand-in for Diamond Core, with no outside script."""
+
+    def test_the_addresses_and_the_human_check_can_be_replaced(self):
+        sys.path.insert(0, str(ROOT / "site"))
+        import build
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "dist"
+            build.build(out, contact_endpoint="http://127.0.0.1:9/contact",
+                        numbers_endpoint="http://127.0.0.1:9/numbers", turnstile_key="")
+            html = (out / "index.html").read_text()
+        self.assertIn('data-endpoint="http://127.0.0.1:9/contact"', html)
+        self.assertIn('data-endpoint="http://127.0.0.1:9/numbers"', html)
+        self.assertNotIn("cf-turnstile", html)
+        self.assertNotIn(content.TURNSTILE_SCRIPT, html)
 
 
 if __name__ == "__main__":

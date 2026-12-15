@@ -29,6 +29,12 @@ def e(text: str) -> str:
     return escape(text, quote=True)
 
 
+def number(value: int, lang: str) -> str:
+    """40652 as each language writes it: 40,652 in English, 40.652 in the others."""
+    printed = f"{value:,}"
+    return printed if lang == "en" else printed.replace(",", ".")
+
+
 def head(lang: str, title: str, description: str, own: str, alternates: dict) -> str:
     links = "\n".join(
         f'  <link rel="alternate" hreflang="{l}" href="{url(n)}">' for l, n in alternates.items())
@@ -68,7 +74,7 @@ def header(lang: str, t: dict, here: dict) -> str:
 """
 
 
-def footer(lang: str, t: dict) -> str:
+def footer(lang: str, t: dict, turnstile_key: str = "") -> str:
     co = C.COMPANY
     return f"""<footer class="foot">
   <div class="wrap foot-row">
@@ -77,12 +83,12 @@ def footer(lang: str, t: dict) -> str:
   </div>
 </footer>
 <script src="site.js" defer></script>
-</body>
+{f'<script src="{C.TURNSTILE_SCRIPT}" async defer></script>' + chr(10) if turnstile_key else ""}</body>
 </html>
 """
 
 
-def home_page(lang: str) -> str:
+def home_page(lang: str, contact_endpoint: str, numbers_endpoint: str, turnstile_key: str) -> str:
     t = C.TEXT[lang]
     h, w, who, n, a, c = t["hero"], t["why"], t["who"], t["nums"], t["about"], t["contact"]
     mail = f'<a href="mailto:{C.CONTACT_TO}">{C.CONTACT_TO}</a>'
@@ -93,7 +99,11 @@ def home_page(lang: str) -> str:
         <p class="after"><span>{e(w['with_dc'])}</span>{e(after)}</p>
       </article>""" for title, before, after in w["problems"])
     people = "".join(f"<li><strong>{e(x)}</strong><span>{e(y)}</span></li>" for x, y in who["items"])
-    numbers = "".join(f"<li><strong>{e(x)}</strong><span>{e(y)}</span></li>" for x, y in n["items"])
+    numbers = "".join(
+        f'<li><strong data-number="{key}">{number(C.FALLBACK_NUMBERS[key], lang)}</strong>'
+        f"<span>{e(label)}</span></li>" for key, label in zip(C.NUMBER_KEYS, n["items"]))
+    human = (f'<div class="cf-turnstile" data-sitekey="{turnstile_key}" data-language="{lang}"></div>\n      '
+             if turnstile_key else "")
     facts = "".join(f"<li><strong>{e(x)}</strong><span>{e(y)}</span></li>" for x, y in a["facts"])
     consent = e(c["consent"]).replace("{privacy}", f'<a href="{PRIVACY[lang]}">{e(c["privacy_link"])}</a>')
     return (head(lang, t["meta"]["title"], t["meta"]["description"], PAGES[lang], PAGES)
@@ -123,7 +133,7 @@ def home_page(lang: str) -> str:
   </div>
 </section>
 
-<section class="numbers">
+<section class="numbers" id="numbers" data-endpoint="{numbers_endpoint}">
   <div class="wrap">
     <h2>{e(n['h'])}</h2>
     <ul class="stats">{numbers}</ul>
@@ -156,7 +166,7 @@ def home_page(lang: str) -> str:
     <h2>{e(c['h'])}</h2>
     <p class="lead">{e(c['lead'])}</p>
     <noscript><p class="notice">{e(c['no_script']).replace('{email}', mail)}</p></noscript>
-    <form id="contact-form" data-endpoint="{C.CONTACT_ENDPOINT}" method="post" novalidate
+    <form id="contact-form" data-endpoint="{contact_endpoint}" method="post" novalidate
           data-sending="{e(c['sending'])}">
       <input type="hidden" name="lang" value="{lang}">
       <input type="hidden" name="started" value="">
@@ -168,7 +178,7 @@ def home_page(lang: str) -> str:
       <label>{e(c['email'])}<input type="email" name="email" required maxlength="254" autocomplete="email"></label>
       <label>{e(c['message'])}<textarea name="message" required maxlength="5000" rows="6"></textarea></label>
       <label class="check"><input type="checkbox" name="consent" value="yes" required> <span>{consent}</span></label>
-      <button class="button" type="submit">{e(c['send'])}</button>
+      {human}<button class="button" type="submit">{e(c['send'])}</button>
       <p id="form-sent" class="notice ok" role="status" hidden>{e(c['sent'])}</p>
       <p id="form-invalid" class="notice bad" role="alert" hidden>{e(c['invalid'])}</p>
       <p id="form-failed" class="notice bad" role="alert" hidden>{e(c['failed']).replace('{email}', mail)}</p>
@@ -176,7 +186,7 @@ def home_page(lang: str) -> str:
   </div>
 </section>
 </main>
-""" + footer(lang, t))
+""" + footer(lang, t, turnstile_key))
 
 
 def privacy_page(lang: str) -> str:
@@ -204,12 +214,16 @@ def sitemap() -> str:
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + "</urlset>\n")
 
 
-def build(out: Path) -> None:
+def build(out: Path, contact_endpoint: str = C.CONTACT_ENDPOINT,
+          numbers_endpoint: str = C.NUMBERS_ENDPOINT, turnstile_key: str = C.TURNSTILE_SITE_KEY) -> None:
+    """Print the site into ``out``. The browser tests replace Diamond Core's addresses with a
+    stand-in on this Mac and leave the human check out, so they never touch the internet."""
     if out.exists():
         shutil.rmtree(out)
     out.mkdir(parents=True)
     for lang in C.LANGUAGES:
-        (out / PAGES[lang]).write_text(home_page(lang), encoding="utf-8")
+        (out / PAGES[lang]).write_text(
+            home_page(lang, contact_endpoint, numbers_endpoint, turnstile_key), encoding="utf-8")
         (out / PRIVACY[lang]).write_text(privacy_page(lang), encoding="utf-8")
     for name in STATIC:
         shutil.copyfile(HERE / "static" / name, out / name)

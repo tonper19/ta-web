@@ -1,7 +1,9 @@
 // technology-artisans.eu — the page's only script.
 // 1. First visit to the English page from a Spanish, German or Italian browser:
 //    open that language once. A language picked by hand is remembered.
-// 2. The contact form hands the message to Diamond Core without leaving the page,
+// 2. The numbers are asked of Diamond Core on every visit; the printed ones stay when it
+//    does not answer.
+// 3. The contact form hands the message to Diamond Core without leaving the page,
 //    and always tells the visitor what happened: sent, check the fields, or failed.
 (function () {
   "use strict";
@@ -27,6 +29,22 @@
       location.replace(PAGES[wanted] + location.hash);
       return;
     }
+  }
+
+  var numbers = document.getElementById("numbers");
+  if (numbers && window.fetch) {
+    var format = new Intl.NumberFormat(document.documentElement.lang);
+    fetch(numbers.dataset.endpoint, { headers: { "Accept": "application/json" } })
+      .then(function (answer) { return answer.ok ? answer.json() : null; })
+      .then(function (live) {
+        if (!live) { return; }
+        numbers.querySelectorAll("[data-number]").forEach(function (cell) {
+          var value = live[cell.dataset.number];
+          if (typeof value === "number" && isFinite(value)) { cell.textContent = format.format(value); }
+        });
+        numbers.dataset.live = "yes";
+      })
+      .catch(function () { /* the printed numbers stay */ });
   }
 
   var form = document.getElementById("contact-form");
@@ -63,6 +81,8 @@
     var data = {};
     new FormData(form).forEach(function (value, key) { data[key] = String(value); });
     data.consent = form.querySelector('[name="consent"]').checked ? "yes" : "";
+    data.turnstile = data["cf-turnstile-response"] || "";
+    delete data["cf-turnstile-response"];
 
     button.disabled = true;
     button.textContent = form.dataset.sending;
@@ -87,6 +107,7 @@
     }).then(function () {
       button.disabled = false;
       button.textContent = label;
+      if (window.turnstile) { window.turnstile.reset(); }
     });
   });
 })();

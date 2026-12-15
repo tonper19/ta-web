@@ -4,10 +4,14 @@ _Last updated: 2026-12-15_
 
 ## Current state
 
-- https://technology-artisans.eu/ shows a holding page (`holding/index.html`)
-  served by one.com web hosting, with a padlock. The old Django site on
+- https://technology-artisans.eu/ shows a holding page (from the retired
+  `holding/index.html`) served by one.com web hosting, with a padlock. The old Django site on
   DigitalOcean has been offline since 2026-12-15.
-- This repository holds an older plain-HTML draft (three pages, 2020).
+- The new site is built (not uploaded yet): four languages (en, es, de, it),
+  printed from `site/content.py` by `site/build.py`. The contact form and the
+  live numbers are served by Diamond Core (`/api/technology-artisans/…`).
+- The 2020 plain-HTML draft (`index.html`, `about.html`, `services.html`,
+  `css/`, `img/`) is still in the repository root; nothing uses it.
 - The technical facts the new site must use are recorded in
   `docs/SITE_TECHNICAL_INFO.md`.
 - DigitalOcean leaves the project (decided 2026-12-15). The plan, the
@@ -25,8 +29,15 @@ _Last updated: 2026-12-15_
 | Five-step plan for the new site | 2026-12-15 |
 | Holding page, with `https://`, on both addresses | 2026-12-15 |
 | Opt-in live check: `LIVE_SITE_CHECK=1 python3 -m unittest tests.test_live_site` | 2026-12-15 |
+| New site: four languages, live numbers, contact form through Diamond Core, Cloudflare human check, privacy pages | 2026-12-15 (built, not uploaded) |
+| Browser tests (Playwright) against a stand-in for Diamond Core | 2026-12-15 |
 
 ## Known limitations
+
+- Not live until: the Diamond Core change is merged, technology-artisans.eu is
+  added to the Cloudflare human-check widget's hostnames, and the site is uploaded.
+- German and Italian texts outside the brochure passages, and the privacy
+  pages, need a fluent and a legal reader.
 
 - Resolved: one.com hosting is paid and includes the domain; it renews
   automatically every year (current period ends 2027-08-17).

@@ -23,8 +23,20 @@ COMPANY = {
 # Where the form's message ends up (Brevo on diamondcore.app forwards it to Tony).
 CONTACT_TO = "info@diamondcore.app"
 
-# Diamond Core address that receives the form (under /api/ so its front-door robot filter lets it through).
-CONTACT_ENDPOINT = "https://diamondcore.app/api/contact/technology-artisans/"
+# Diamond Core receives the form and gives the live numbers (Tony, 2026-12-15, option A and
+# "I want it dynamic"); both under /api/ so Diamond Core's front-door robot filter lets them through.
+CONTACT_ENDPOINT = "https://diamondcore.app/api/technology-artisans/contact/"
+NUMBERS_ENDPOINT = "https://diamondcore.app/api/technology-artisans/numbers/"
+
+# Cloudflare's "are you human?" check (Turnstile; Tony's option B): the PUBLIC key of the widget
+# Diamond Core's own form uses. The widget must list technology-artisans.eu among its hostnames.
+TURNSTILE_SITE_KEY = "0x4AAAAAAD3EY2S2YkENLNKs"
+TURNSTILE_SCRIPT = "https://challenges.cloudflare.com/turnstile/v0/api.js"
+
+# Printed in the pages, shown when Diamond Core cannot be asked. Counted on diamondcore.app on
+# 2026-12-15; the page replaces them with the live numbers on every visit.
+FALLBACK_NUMBERS = {"games": 40652, "countries": 29, "languages": 9, "disciplines": 6}
+NUMBER_KEYS = ("games", "countries", "languages", "disciplines")
 
 DIAMOND_CORE = "https://diamondcore.app"
 
@@ -84,11 +96,11 @@ TEXT["en"] = {
     },
     "nums": {
         "h": "Already at work",
-        "items": [["39,000+", "games on record"],
-                  ["25", "countries with competitions on Diamond Core"],
-                  ["9", "languages"],
-                  ["6", "disciplines: baseball and five forms of softball"]],
-        "note": "Counted on the Diamond Core sites on 1 December 2026.",
+        "items": ["games on record",
+                  "countries where games are played",
+                  "languages",
+                  "disciplines of baseball and softball"],
+        "note": "Live figures from Diamond Core.",
     },
     "about": {
         "label": "About us",
@@ -134,7 +146,7 @@ TEXT["en"] = {
              "The pages are served by one.com (Denmark). When you press Send, your message goes to "
              "Diamond Core, our own system, hosted by Hetzner (Germany). Diamond Core sends it as an "
              "email through Brevo (France); Cloudflare forwards it to our mailbox at Google (Gmail). "
-             "Cloudflare and Google may process it outside the European Union, under the safeguards "
+             "Before sending, Cloudflare's “are you human?” check (Turnstile) looks at your browser to stop robots. Cloudflare and Google may process it outside the European Union, under the safeguards "
              "they publish for that purpose."],
             ["How long",
              "Diamond Core keeps a copy for 90 days, so that no message is lost if an email fails, and "
@@ -202,11 +214,11 @@ TEXT["es"] = {
     },
     "nums": {
         "h": "Ya en marcha",
-        "items": [["39.000+", "partidos registrados"],
-                  ["25", "países con competiciones en Diamond Core"],
-                  ["9", "idiomas"],
-                  ["6", "disciplinas: béisbol y cinco modalidades de sófbol"]],
-        "note": "Datos contados en los sitios de Diamond Core el 1 de diciembre de 2026.",
+        "items": ["partidos registrados",
+                  "países donde se juegan partidos",
+                  "idiomas",
+                  "disciplinas de béisbol y sófbol"],
+        "note": "Cifras en directo de Diamond Core.",
     },
     "about": {
         "label": "Quiénes somos",
@@ -252,7 +264,7 @@ TEXT["es"] = {
              "Las páginas las sirve one.com (Dinamarca). Al pulsar Enviar, su mensaje llega a Diamond "
              "Core, nuestro propio sistema, alojado en Hetzner (Alemania). Diamond Core lo envía como "
              "correo a través de Brevo (Francia); Cloudflare lo reenvía a nuestro buzón en Google (Gmail). "
-             "Cloudflare y Google pueden tratarlo fuera de la Unión Europea, con las garantías que "
+             "Antes del envío, la comprobación «¿es usted humano?» de Cloudflare (Turnstile) examina su navegador para frenar a los robots. Cloudflare y Google pueden tratarlo fuera de la Unión Europea, con las garantías que "
              "publican para ello."],
             ["Durante cuánto tiempo",
              "Diamond Core guarda una copia durante 90 días, para que ningún mensaje se pierda si falla "
@@ -320,11 +332,11 @@ TEXT["de"] = {
     },
     "nums": {
         "h": "Bereits im Einsatz",
-        "items": [["39.000+", "erfasste Spiele"],
-                  ["25", "Länder mit Wettbewerben auf Diamond Core"],
-                  ["9", "Sprachen"],
-                  ["6", "Disziplinen: Baseball und fünf Softball-Varianten"]],
-        "note": "Gezählt auf den Diamond-Core-Seiten am 1. Dezember 2026.",
+        "items": ["erfasste Spiele",
+                  "Länder, in denen gespielt wird",
+                  "Sprachen",
+                  "Disziplinen in Baseball und Softball"],
+        "note": "Live-Zahlen aus Diamond Core.",
     },
     "about": {
         "label": "Über uns",
@@ -371,7 +383,7 @@ TEXT["de"] = {
              "Die Seiten werden von one.com (Dänemark) ausgeliefert. Wenn Sie auf Senden klicken, geht "
              "Ihre Nachricht an Diamond Core, unser eigenes System, gehostet bei Hetzner (Deutschland). "
              "Diamond Core versendet sie als E-Mail über Brevo (Frankreich); Cloudflare leitet sie an "
-             "unser Postfach bei Google (Gmail) weiter. Cloudflare und Google können sie außerhalb der "
+             "unser Postfach bei Google (Gmail) weiter. Vor dem Senden prüft Cloudflares „Sind Sie ein Mensch?“-Kontrolle (Turnstile) Ihren Browser, um Roboter abzuhalten. Cloudflare und Google können sie außerhalb der "
              "Europäischen Union verarbeiten, unter den Garantien, die sie dafür veröffentlichen."],
             ["Wie lange",
              "Diamond Core bewahrt 90 Tage lang eine Kopie auf, damit keine Nachricht verloren geht, "
@@ -440,11 +452,11 @@ TEXT["it"] = {
     },
     "nums": {
         "h": "Già in campo",
-        "items": [["39.000+", "partite registrate"],
-                  ["25", "paesi con competizioni su Diamond Core"],
-                  ["9", "lingue"],
-                  ["6", "discipline: il baseball e cinque forme di softball"]],
-        "note": "Dati contati sui siti di Diamond Core il 1° dicembre 2026.",
+        "items": ["partite registrate",
+                  "paesi in cui si gioca",
+                  "lingue",
+                  "discipline di baseball e softball"],
+        "note": "Dati in diretta da Diamond Core.",
     },
     "about": {
         "label": "Chi siamo",
@@ -490,7 +502,7 @@ TEXT["it"] = {
              "Le pagine sono servite da one.com (Danimarca). Quando premete Invia, il messaggio arriva a "
              "Diamond Core, il nostro sistema, ospitato da Hetzner (Germania). Diamond Core lo invia come "
              "e-mail tramite Brevo (Francia); Cloudflare lo inoltra alla nostra casella presso Google "
-             "(Gmail). Cloudflare e Google possono trattarlo fuori dall’Unione europea, con le garanzie "
+             "(Gmail). Prima dell’invio, il controllo «sei una persona?» di Cloudflare (Turnstile) esamina il browser per fermare i robot. Cloudflare e Google possono trattarlo fuori dall’Unione europea, con le garanzie "
              "che pubblicano a questo scopo."],
             ["Per quanto tempo",
              "Diamond Core conserva una copia per 90 giorni, perché nessun messaggio vada perso se un’e-mail "
