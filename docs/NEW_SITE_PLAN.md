@@ -79,7 +79,12 @@ Nothing changes on the internet in this step.
 - Built in this repository, test first, with browser (end-to-end) tests.
 - Shown at a temporary address before anything is switched.
 
-## Step 5 — Switch over, then switch off
+## Step 5 — Switch over, then switch off — DONE 2026-12-15
+
+Live at 20:06 WET: Diamond Core #3025 deployed (20:05), technology-artisans.eu
+added to the Cloudflare Turnstile widget "Diamond Core contact", 14 files
+uploaded to one.com, live check green, a test message received by Diamond Core
+and e-mailed with no alarm.
 
 1. Point `technology-artisans.eu` and `www` to the new home. MX untouched.
 2. Check the padlock, both addresses, and that email still arrives.

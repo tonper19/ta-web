@@ -4,12 +4,15 @@ _Last updated: 2026-12-15_
 
 ## Current state
 
-- https://technology-artisans.eu/ shows a holding page (from the retired
-  `holding/index.html`) served by one.com web hosting, with a padlock. The old Django site on
-  DigitalOcean has been offline since 2026-12-15.
-- The new site is built (not uploaded yet): four languages (en, es, de, it),
-  printed from `site/content.py` by `site/build.py`. The contact form and the
-  live numbers are served by Diamond Core (`/api/technology-artisans/…`).
+- The new site is live since 2026-12-15 at https://technology-artisans.eu/
+  (and www), served by one.com web hosting with a padlock: four languages (en,
+  es, de, it), printed from `site/content.py` by `site/build.py` and uploaded
+  through the one.com File Manager. The contact form and the live numbers are
+  served by Diamond Core (`/api/technology-artisans/…`, diamond-core #3025).
+  The old Django site on DigitalOcean is gone.
+- Uploading a change: `python3 site/build.py`, upload the files of `dist/` in
+  the one.com File Manager (Hosting settings → File Manager), then
+  `LIVE_SITE_CHECK=1 python3 -m unittest tests.test_live_site`.
 - The 2020 plain-HTML draft (`index.html`, `about.html`, `services.html`,
   `css/`, `img/`) is still in the repository root; nothing uses it.
 - The technical facts the new site must use are recorded in
@@ -29,13 +32,14 @@ _Last updated: 2026-12-15_
 | Five-step plan for the new site | 2026-12-15 |
 | Holding page, with `https://`, on both addresses | 2026-12-15 |
 | Opt-in live check: `LIVE_SITE_CHECK=1 python3 -m unittest tests.test_live_site` | 2026-12-15 |
-| New site: four languages, live numbers, contact form through Diamond Core, Cloudflare human check, privacy pages | 2026-12-15 (built, not uploaded) |
+| New site: four languages, live numbers, contact form through Diamond Core, Cloudflare human check, privacy pages | 2026-12-15 (live) |
 | Browser tests (Playwright) against a stand-in for Diamond Core | 2026-12-15 |
 
 ## Known limitations
 
-- Not live until: the Diamond Core change is merged, technology-artisans.eu is
-  added to the Cloudflare human-check widget's hostnames, and the site is uploaded.
+- Older files from 2010–2020 are still in the one.com web space next to the
+  new site (`about.html`, `services.html`, `index-old.html`, `index-2020.html`,
+  `css/`, `img/` and other folders), reachable by direct address.
 - German and Italian texts outside the brochure passages, and the privacy
   pages, need a fluent and a legal reader.
 
