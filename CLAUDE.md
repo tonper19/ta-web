@@ -17,7 +17,9 @@ reason for this new website to be."*
 
 - Diamond Core lives at `/Users/tony/development/diamond-core`
   (live at https://diamondcore.app). Keep it in view in every task.
-- Read it freely; never edit it from a session on this repository.
+- Read it freely. Change it only as a separate Diamond Core task, under its own
+  `CLAUDE.md` (own folder, clock, logbook, review, merge command), and only for
+  work Tony has approved.
 - Its infrastructure (Hetzner, Cloudflare, Coolify) is described in its
   `docs/HETZNER_APP_SERVER.md`, `docs/RUNBOOK.md` and
   `docs/DISASTER_RECOVERY.md`. Follow its choices unless there is a reason
@@ -32,6 +34,9 @@ from another of his projects, this is what it means here:
 |---|---|
 | `main` | the main branch is `master` |
 | Django test runner, `manage.py test` | `python3 -m unittest discover -s tests` |
+| Browser (e2e) tests | `/Users/tony/development/diamond-core/.venv/bin/python -m unittest tests.test_site_e2e` (Playwright, borrowed from Diamond Core; approved by Tony 2026-12-15) |
+| Live check after an upload | `LIVE_SITE_CHECK=1 python3 -m unittest tests.test_live_site` |
+| Building the site | `python3 site/build.py` → `dist/` (all words in `site/content.py`) |
 | `core/tests/test_inside_the_project_only_english.py` | not present yet; the English-only rule still applies |
 | `scripts/second_session.sh`, `docs/RUNNING_THE_TESTS.md` | not present; use `git worktree add ../ta-web-<name> -b <branch> origin/master` |
 | "the nine supported languages" | the site's languages are not decided yet |

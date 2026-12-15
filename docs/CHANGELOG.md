@@ -1,5 +1,34 @@
 # Changelog
 
+## Task 5 — The new site: four languages, live numbers, a contact form through Diamond Core
+
+**Started:** 2026-12-15 18:36:33 · **Finished:** 2026-12-15 19:51:07 · **Duration:** 01:14:34
+
+Tony's choices, all on 2026-12-15: the company behind Diamond Core; English,
+Spanish, German, Italian; hosted on one.com (already paid); a contact form,
+received by Diamond Core (option A), with Cloudflare's human check (option B);
+the pages printed from one text file by a small Python script (option 1); live
+numbers ("I want it dynamic"); countries counted where games are played; the
+site's messages deleted by Diamond Core after 90 days; Playwright for the
+browser tests. And a rule: "do not EVER select a technology without ASKING me
+first" — PHP, started without asking, was removed before anything used it.
+
+- `site/content.py`: every word in four languages; the Diamond Core passages
+  copied from its brochure. Company name, address and VAT number on every page.
+- `site/build.py`: prints `index.html`, `es.html`, `de.html`, `it.html`, four
+  privacy pages, `sitemap.xml`; standard library only.
+- `site/static/site.js`: first visit opens the browser's language once; the
+  numbers are asked of Diamond Core on every visit (the printed ones stay when
+  it does not answer); the form is handed to Diamond Core without leaving the
+  page and always tells the visitor the outcome, with the address to write to
+  when it fails.
+- Diamond Core's side is pull request #3025 in diamond-core.
+- The holding page and its test are retired: the new site replaces it.
+
+Tests: `tests/test_site_content.py` (7), `tests/test_site_build.py` (17),
+`tests/test_site_e2e.py` (9, in Chromium against a stand-in for Diamond Core
+on this Mac), `tests/test_live_site.py` (opt-in, after the upload).
+
 ## Task 4 — DigitalOcean website server destroyed
 
 **Started:** 2026-12-15 18:23:18 · **Finished:** 2026-12-15 18:31:33 · **Duration:** 00:08:15
