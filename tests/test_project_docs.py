@@ -1,0 +1,68 @@
+"""Tests that the project's rule book and logbooks exist and keep their shape."""
+
+import re
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+TIMING = re.compile(
+    r"^\*\*Started:\*\* \d{4}-\d\d-\d\d \d\d:\d\d:\d\d · "
+    r"\*\*Finished:\*\* \d{4}-\d\d-\d\d \d\d:\d\d:\d\d · "
+    r"\*\*Duration:\*\* \d\d+:\d\d:\d\d$"
+)
+
+
+class RuleBookTest(unittest.TestCase):
+    def test_claude_md_has_every_rule_section(self):
+        text = (ROOT / "CLAUDE.md").read_text()
+        for heading in [
+            "HOW TO TALK TO TONY",
+            "EVERY TASK IS TIMED",
+            "ENGLISH ONLY, INSIDE THE PROJECT",
+            "THE REPOSITORY MUST BE ABSOLUTELY CLEAN",
+            "EVERY TASK STARTS IN ITS OWN NEW FOLDER",
+            "THE MERGE COMMAND MUST DO THE WHOLE JOB",
+            "TEST-DRIVEN DEVELOPMENT",
+            "ZERO FAILING TESTS",
+            "NOTHING FAILS SILENTLY",
+            "NO AI ATTRIBUTION",
+            "TASK CLOSURE",
+        ]:
+            self.assertIn(heading, text, f"CLAUDE.md lost the section: {heading}")
+
+    def test_the_hook_named_in_the_rules_is_registered(self):
+        settings = (ROOT / ".claude" / "settings.json").read_text()
+        self.assertIn("UserPromptSubmit", settings)
+        self.assertIn(".claude/hooks/task_clock.py", settings)
+
+
+class LogbookTest(unittest.TestCase):
+    def test_every_changelog_entry_has_its_timing_line(self):
+        lines = (ROOT / "docs" / "CHANGELOG.md").read_text().splitlines()
+        headings = [i for i, line in enumerate(lines) if line.startswith("## ")]
+        self.assertTrue(headings, "docs/CHANGELOG.md has no entries")
+        for i in headings:
+            following = next((l for l in lines[i + 1:] if l.strip()), "")
+            self.assertRegex(following, TIMING, f"No timing line under: {lines[i]}")
+
+    def test_project_status_exists_with_its_three_parts(self):
+        text = (ROOT / "docs" / "PROJECT_STATUS.md").read_text()
+        for part in ["## Current state", "## Capabilities", "## Known limitations"]:
+            self.assertIn(part, text)
+
+
+class TechnicalFactsTest(unittest.TestCase):
+    def test_the_facts_the_new_site_depends_on_are_recorded(self):
+        text = (ROOT / "docs" / "SITE_TECHNICAL_INFO.md").read_text()
+        for fact in [
+            "ns01.one.com",
+            "mx1.pub.mailpod6-cph3.one.com",
+            "64.225.75.149",
+            "MX records must stay",
+        ]:
+            self.assertIn(fact.split()[0], text, f"Missing fact: {fact}")
+        self.assertIn("three `MX` records must stay", text)
+
+
+if __name__ == "__main__":
+    unittest.main()
