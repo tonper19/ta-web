@@ -1,5 +1,29 @@
 # Changelog
 
+## Task 8 — Visitor log live on the site; an outside watch; the logbook jam
+
+**Started:** 2026-12-15 20:39:33 · **Finished:** 2026-12-15 22:44:20 · **Duration:** 02:04:47
+
+- Uploaded the 9 changed files (eight pages and `site.js`) through the one.com
+  File Manager at 20:40; live check green. The slip door on diamondcore.app
+  answered 204 from the end of Diamond Core's deployment; two test visits were
+  seen in Diamond Core's front-door log at 20:47.
+- Tony: "I would like to have a warning if the site is down". Added the
+  UptimeRobot check "Technology Artisans Website" (https://technology-artisans.eu,
+  every 5 minutes, e-mail to Tony): first result "Up". Found on the way: four
+  Diamond Core checks red for about 54 days — the front pages refused (403) by
+  Diamond Core's fake-origin rule of 22 October 2026 and the Coolify port check;
+  the sites' Health checks are green. Left untouched, reported to Tony.
+- The Diamond Core logbook program installed with the visitor log jammed the
+  hourly run (it rebuilt every view on the 10 GB logbook). With Tony's yes it
+  was stopped and the previous program restored; nothing was lost. The proper
+  fix — views made only in the copy for the Mac — is diamond-core #3028; until
+  it is installed, the company site's visits are recorded in the logbook's
+  main visits table but not yet in `company_site_visits`.
+- `docs/SITE_TECHNICAL_INFO.md` section 9 (the outside watch and where to read
+  the visits); `docs/PROJECT_STATUS.md`. Tests: 1 more in
+  `tests/test_project_docs.py`.
+
 ## Task 7 — Visitor log for the new site; the old one.com files kept
 
 **Started:** 2026-12-15 20:13:20 · **Finished:** 2026-12-15 20:35:30 · **Duration:** 00:22:10

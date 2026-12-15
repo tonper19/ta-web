@@ -34,6 +34,7 @@ _Last updated: 2026-12-15_
 | Opt-in live check: `LIVE_SITE_CHECK=1 python3 -m unittest tests.test_live_site` | 2026-12-15 |
 | New site: four languages, live numbers, contact form through Diamond Core, Cloudflare human check, privacy pages | 2026-12-15 (live) |
 | Browser tests (Playwright) against a stand-in for Diamond Core | 2026-12-15 |
+| Outside watch: UptimeRobot checks https://technology-artisans.eu every 5 minutes and e-mails Tony | 2026-12-15 |
 | Visitor log: every page view hands Diamond Core a visit slip, filed in its SQLite Visitors Logbook (`company_site_visits`, views 16–19; 90 days, no backup) | 2026-12-15 |
 
 ## Known limitations

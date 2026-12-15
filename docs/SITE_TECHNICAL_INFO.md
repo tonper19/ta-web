@@ -130,3 +130,18 @@ dig +short CNAME rsa1._domainkey.technology-artisans.eu @ns01.one.com
 whois technology-artisans.eu
 LIVE_SITE_CHECK=1 python3 -m unittest tests.test_live_site
 ```
+
+## 9. Watching from outside
+
+Tony, 2026-12-15: *"I would like to have a warning if the site is down."*
+
+| Item | Value |
+|---|---|
+| Service | UptimeRobot, the same account that watches Diamond Core |
+| Check | "Technology Artisans Website": https://technology-artisans.eu answers, every 5 minutes |
+| Who is warned | E-mail to Tony's Gmail |
+| Since | 2026-12-15, first result "Up" |
+
+The visitor log: every page hands Diamond Core a visit slip; read it in
+Diamond Core's Visitors Logbook (Desktop shortcut, DB Browser for SQLite),
+views 16 to 19 and table `company_site_visits`.
