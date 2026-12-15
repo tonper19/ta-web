@@ -64,5 +64,18 @@ class TechnicalFactsTest(unittest.TestCase):
         self.assertIn("three `MX` records must stay", text)
 
 
+class NewSitePlanTest(unittest.TestCase):
+    def test_claude_md_keeps_diamond_core_in_view(self):
+        text = (ROOT / "CLAUDE.md").read_text()
+        self.assertIn("/Users/tony/development/diamond-core", text)
+
+    def test_the_plan_names_its_steps_and_protects_email(self):
+        text = (ROOT / "docs" / "NEW_SITE_PLAN.md").read_text()
+        for part in ["## Step 1", "## Step 2", "## Step 3", "## Step 4", "## Step 5"]:
+            self.assertIn(part, text)
+        self.assertIn("DigitalOcean", text)
+        self.assertIn("MX", text)
+
+
 if __name__ == "__main__":
     unittest.main()

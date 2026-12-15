@@ -7,6 +7,21 @@ The current site will be **removed completely** and rebuilt from scratch.
 The technical facts the new site must use (domain, name records, email,
 server) are in [`docs/SITE_TECHNICAL_INFO.md`](docs/SITE_TECHNICAL_INFO.md).
 Read it before changing anything that touches the domain or the email.
+The plan and the decisions taken are in
+[`docs/NEW_SITE_PLAN.md`](docs/NEW_SITE_PLAN.md).
+
+### Diamond Core is the reason this site exists
+
+Tony, 2026-12-15: *"Diamond Core should be carved in your brain, this is the
+reason for this new website to be."*
+
+- Diamond Core lives at `/Users/tony/development/diamond-core`
+  (live at https://diamondcore.app). Keep it in view in every task.
+- Read it freely; never edit it from a session on this repository.
+- Its infrastructure (Hetzner, Cloudflare, Coolify) is described in its
+  `docs/HETZNER_APP_SERVER.md`, `docs/RUNBOOK.md` and
+  `docs/DISASTER_RECOVERY.md`. Follow its choices unless there is a reason
+  not to, and never risk diamondcore.app for the company site.
 
 ### How the rules below apply to this repository
 
