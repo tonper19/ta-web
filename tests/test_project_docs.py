@@ -77,5 +77,25 @@ class NewSitePlanTest(unittest.TestCase):
         self.assertIn("MX", text)
 
 
+class DigitalOceanServerDeletedTest(unittest.TestCase):
+    """The website server ubuntu-techart was destroyed on 2026-12-15."""
+
+    def test_the_facts_record_the_deletion(self):
+        text = (ROOT / "docs" / "SITE_TECHNICAL_INFO.md").read_text()
+        self.assertIn("ubuntu-techart", text)
+        self.assertIn("destroyed on 2026-12-15", text)
+        self.assertNotIn("still has to be deleted", text)
+        self.assertNotIn("offline, still running", text)
+
+    def test_the_status_no_longer_lists_it_as_running(self):
+        text = (ROOT / "docs" / "PROJECT_STATUS.md").read_text()
+        self.assertNotIn("still running and billed", text)
+
+    def test_the_other_servers_in_the_account_are_named_as_out_of_scope(self):
+        text = (ROOT / "docs" / "SITE_TECHNICAL_INFO.md").read_text()
+        for other in ("metabase.sabr", "ubuntu1"):
+            self.assertIn(other, text)
+
+
 if __name__ == "__main__":
     unittest.main()

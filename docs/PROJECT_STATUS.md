@@ -30,8 +30,8 @@ _Last updated: 2026-12-15_
 
 - Resolved: one.com hosting is paid and includes the domain; it renews
   automatically every year (current period ends 2027-08-17).
-- The DigitalOcean server is offline but still running and billed; Tony
-  must delete it in his DigitalOcean account.
+- Resolved: the DigitalOcean server `ubuntu-techart` was destroyed on
+  2026-12-15. Its backups remain restorable until about 2027-01-10.
 - SPF and DMARC are shown "on" in the one.com panel but are not published.
 - Two-step login is not enabled on the one.com account.
 - Old files from 2010–2020 are still in the one.com web space, reachable

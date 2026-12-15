@@ -71,9 +71,10 @@ Nothing changes on the internet in this step.
 
 1. Point `technology-artisans.eu` and `www` to the new home. MX untouched.
 2. Check the padlock, both addresses, and that email still arrives.
-3. Export the old contact-form messages from DigitalOcean, if wanted.
-4. Delete the DigitalOcean server, its backups and snapshots; close the
-   account if nothing else is in it.
-5. Cancel one.com web hosting if it turns out to be unused.
+3. ~~Export the old contact-form messages~~ — not wanted (Tony, 2026-12-15).
+4. DONE 2026-12-15: DigitalOcean server `ubuntu-techart` destroyed. The
+   account stays open: it holds other projects.
+5. ~~Cancel one.com web hosting if unused~~ — it is used: it serves the
+   holding page, and it includes the domain.
 6. Make `tonper19/techart_web_project` private or archive it.
 7. Cancel Clicky if it is still paid.

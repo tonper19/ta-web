@@ -15,7 +15,7 @@ are deliberately not written here; they are in the one.com panel.
 | Name records (DNS) | **One.com** (`ns01.one.com`, `ns02.one.com`) | Changed in the one.com panel → Domain → DNS settings |
 | Email for `@technology-artisans.eu` | **One.com** mail servers (Copenhagen) | Must keep working through every change |
 | The web site | **One.com web hosting** since 2026-12-15 | Holding page from `holding/index.html` |
-| ~~The old 2020 Django site~~ | ~~DigitalOcean~~ | Offline since 2026-12-15; the server itself still has to be deleted |
+| ~~The old 2020 Django site~~ | ~~DigitalOcean~~ | Offline since 2026-12-15; server destroyed the same day |
 
 ## 2. The one.com account
 
@@ -79,18 +79,32 @@ hosting **and its email**.
   `images-old`, `annabelle-old`, `gossip-girl-old`, `tony-old`, `.ilosoft`,
   `.htaccess`). They are reachable by anyone who knows their address.
 
-## 6. The old DigitalOcean server (offline, still running)
+## 6. The old DigitalOcean server — destroyed on 2026-12-15
 
 | Item | Value |
 |---|---|
-| Address | `64.225.75.149` / `2a03:b0c0:2:f0::2d0:3001` |
-| Software | nginx 1.14 on Ubuntu 18.04 era, Django 3.0.6, PostgreSQL |
+| Name | `ubuntu-techart` (project "Technology Artisans Web", Amsterdam AMS3) |
+| Address | `64.225.75.149` / `2a03:b0c0:2:f0::2d0:3001` — no longer answers |
+| Software | nginx 1.14 on Ubuntu 18.04, Django 3.0.6, PostgreSQL |
+| Cost while it ran | $6.00 a month + weekly backups |
 | Source code | GitHub `tonper19/techart_web_project` (public) |
 
-Still to do (Tony, in his DigitalOcean account): delete the server, its
-backups and snapshots, so the monthly bill stops. Then make
-`tonper19/techart_web_project` private or archive it (it contains a
-database password), and cancel Clicky if still paid.
+Checked before deleting: only remote login (22) and plain web (80) were
+open; it served only technology-artisans.eu; no extra disks, no snapshots;
+nothing in Tony's other projects pointed to it. Its files could not be
+inspected (no login key on this Mac). Tony chose to delete without a copy.
+
+DigitalOcean keeps the server's 4 weekly backups until their own deletion
+dates; the last one disappears around 2027-01-10. Until then the server
+could still be restored from the DigitalOcean panel → Backups & Snapshots.
+
+The same DigitalOcean account holds other work, **not part of this
+project** and not touched: servers `metabase.sabr` (London) and `ubuntu1`
+(Amsterdam), and one managed database, in the projects "eu.sabr.ballgame"
+and "carretera". The project "Technology Artisans Web" is now empty.
+
+Still to do: make `tonper19/techart_web_project` private or archive it
+(it contains a database password), and cancel Clicky if still paid.
 
 ## 7. What the new site must provide
 
