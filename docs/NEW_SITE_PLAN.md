@@ -1,0 +1,71 @@
+# Plan for the new Technology Artisans site
+
+_Written 2026-12-15. Decisions are recorded here as Tony makes them._
+
+## Why the site exists
+
+Technology Artisans SRL is the company behind **Diamond Core**
+(`/Users/tony/development/diamond-core`, live at https://diamondcore.app).
+The new site presents the company and Diamond Core.
+
+## Decisions taken
+
+| Date | Decision |
+|---|---|
+| 2026-12-15 | The current site is removed completely; nothing of it is reused. |
+| 2026-12-15 | DigitalOcean leaves the project. New provider: "maybe Hetzner, like Diamond Core". |
+
+## Decisions still open
+
+| # | Question | Options |
+|---|---|---|
+| D1 | Where the pages live | (a) own small Hetzner server; (b) on Diamond Core's Hetzner server; (c) Cloudflare Pages, no server at all |
+| D2 | Who keeps the address book (DNS) | keep one.com, or move to Cloudflare like diamondcore.app |
+| D3 | What the site says | pages, languages, how much about Diamond Core |
+
+Notes for D1:
+
+- (a) separate, about €4–6 a month, but the server needs updating for
+  years. The DigitalOcean server was never updated after 2020; that is the
+  risk this option carries.
+- (b) no extra cost, but the company site would share the machine that
+  runs Diamond Core's live service. A mistake on the company site could
+  touch diamondcore.app. Not recommended.
+- (c) free, padlock automatic, nothing to update, same company as
+  Diamond Core's address book. A contact form needs a small extra piece.
+
+## Step 1 — Know what we own (one.com account)
+
+Tony logs in to one.com; Claude can walk through it with him.
+
+- Which products are paid: domain, email, **web hosting**?
+- Domain renewal date; switch automatic renewal **on**.
+- List of mailboxes besides `info@`.
+- What the web hosting is used for, if it exists (nothing points to it).
+
+## Step 2 — Decide the new home (D1, D2)
+
+Nothing changes on the internet in this step.
+
+## Step 3 — Protect the email
+
+- Add the SPF and DMARC notes one.com recommends.
+- The three MX records stay exactly as they are through every step.
+- Test: send a mail from `info@` to an outside mailbox and read its
+  headers; SPF must say "pass".
+
+## Step 4 — Build and test the new site
+
+- Built in this repository, test first, with browser (end-to-end) tests.
+- Shown at a temporary address before anything is switched.
+
+## Step 5 — Switch over, then switch off
+
+1. Point `technology-artisans.eu` and `www` to the new home. MX untouched.
+2. Check the padlock, both addresses, and that email still arrives.
+3. Export the old contact-form messages from DigitalOcean, if wanted.
+4. Delete the DigitalOcean server, its backups and snapshots; close the
+   account if nothing else is in it.
+5. Cancel one.com web hosting if it turns out to be unused.
+6. Make `tonper19/techart_web_project` private or archive it.
+7. Cancel Clicky if it is still paid.
