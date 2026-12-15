@@ -4,9 +4,9 @@ _Last updated: 2026-12-15_
 
 ## Current state
 
-- The live site at http://technology-artisans.eu/ runs an old Django
-  application (2020) on a DigitalOcean server, **not** the code in this
-  repository. It will be removed completely and rebuilt.
+- https://technology-artisans.eu/ shows a holding page (`holding/index.html`)
+  served by one.com web hosting, with a padlock. The old Django site on
+  DigitalOcean has been offline since 2026-12-15.
 - This repository holds an older plain-HTML draft (three pages, 2020).
 - The technical facts the new site must use are recorded in
   `docs/SITE_TECHNICAL_INFO.md`.
@@ -23,15 +23,17 @@ _Last updated: 2026-12-15_
 | Test suite: `python3 -m unittest discover -s tests` | 2026-12-15 |
 | Technical facts about domain, email and hosting | 2026-12-15 |
 | Five-step plan for the new site | 2026-12-15 |
+| Holding page, with `https://`, on both addresses | 2026-12-15 |
+| Opt-in live check: `LIVE_SITE_CHECK=1 python3 -m unittest tests.test_live_site` | 2026-12-15 |
 
 ## Known limitations
 
-- Unknown: whether one.com web hosting is paid, the domain renewal date,
-  automatic renewal, and the list of mailboxes.
-
-- No secure address (`https://`) on the live site.
-- No SPF or DMARC email records for the domain.
-- The live server runs software that is out of support (Ubuntu 18.04
-  era nginx, Django 3.0).
-- No end-to-end (browser) tests yet: there is no new site to test.
+- Resolved: one.com hosting is paid and includes the domain; it renews
+  automatically every year (current period ends 2027-08-17).
+- The DigitalOcean server is offline but still running and billed; Tony
+  must delete it in his DigitalOcean account.
+- SPF and DMARC are shown "on" in the one.com panel but are not published.
+- Two-step login is not enabled on the one.com account.
+- Old files from 2010–2020 are still in the one.com web space, reachable
+  by direct address.
 - The English-only guard test named in `CLAUDE.md` does not exist yet.
