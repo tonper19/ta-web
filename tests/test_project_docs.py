@@ -121,5 +121,14 @@ class TheSiteIsWatchedTest(unittest.TestCase):
             self.assertIn(fact, text)
 
 
+class TheVisitorLogWorksTest(unittest.TestCase):
+    """15 December 2026, 23:21 UTC: the fixed logbook filed the site's visits."""
+
+    def test_the_status_says_the_visitor_log_works_and_where_to_read_it(self):
+        text = (ROOT / "docs" / "PROJECT_STATUS.md").read_text()
+        self.assertIn("The visitor log works since 2026-12-15", text)
+        self.assertIn("views 16", text)
+
+
 if __name__ == "__main__":
     unittest.main()
