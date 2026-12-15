@@ -175,6 +175,24 @@ class BuildTest(unittest.TestCase):
             _, page = self.page(name)
             self.assertFalse(page.all("script", src=content.TURNSTILE_SCRIPT))
 
+    def test_every_page_hands_diamond_core_a_visit_slip(self):
+        for name in list(PAGES.values()) + list(PRIVACY.values()):
+            with self.subTest(page=name):
+                _, page = self.page(name)
+                body = page.all("body")[0]
+                self.assertEqual(body["data-visit"], content.VISIT_ENDPOINT)
+                self.assertTrue(page.all("script", src="site.js"), f"{name} has no page script")
+
+    def test_the_privacy_pages_say_visits_are_recorded_and_for_how_long(self):
+        words = {"privacy.html": ("visit", "90 days"), "privacy-es.html": ("visita", "90 días"),
+                 "privacy-de.html": ("Besuch", "90 Tage"), "privacy-it.html": ("visit", "90 giorni")}
+        for name, (visit, days) in words.items():
+            html, _ = self.page(name)
+            self.assertIn(visit, html, name)
+            self.assertIn(days, html, name)
+            self.assertNotIn("visitor statistics", html)
+            self.assertNotIn("Besucherstatistiken", html)
+
 
 class BuildForTestsTest(unittest.TestCase):
     """The browser tests build the site against a stand-in for Diamond Core, with no outside script."""
@@ -185,10 +203,12 @@ class BuildForTestsTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp) / "dist"
             build.build(out, contact_endpoint="http://127.0.0.1:9/contact",
-                        numbers_endpoint="http://127.0.0.1:9/numbers", turnstile_key="")
+                        numbers_endpoint="http://127.0.0.1:9/numbers", turnstile_key="",
+                        visit_endpoint="http://127.0.0.1:9/visit")
             html = (out / "index.html").read_text()
         self.assertIn('data-endpoint="http://127.0.0.1:9/contact"', html)
         self.assertIn('data-endpoint="http://127.0.0.1:9/numbers"', html)
+        self.assertIn('data-visit="http://127.0.0.1:9/visit"', html)
         self.assertNotIn("cf-turnstile", html)
         self.assertNotIn(content.TURNSTILE_SCRIPT, html)
 

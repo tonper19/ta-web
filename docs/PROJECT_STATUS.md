@@ -34,9 +34,12 @@ _Last updated: 2026-12-15_
 | Opt-in live check: `LIVE_SITE_CHECK=1 python3 -m unittest tests.test_live_site` | 2026-12-15 |
 | New site: four languages, live numbers, contact form through Diamond Core, Cloudflare human check, privacy pages | 2026-12-15 (live) |
 | Browser tests (Playwright) against a stand-in for Diamond Core | 2026-12-15 |
+| Visitor log: every page view hands Diamond Core a visit slip, filed in its SQLite Visitors Logbook (`company_site_visits`, views 16–19; 90 days, no backup) | 2026-12-15 |
 
 ## Known limitations
 
+- The visitor log counts only browsers that run the page's script; robots
+  reading the pages at one.com are never seen.
 - Older files from 2010–2020 are still in the one.com web space next to the
   new site (`about.html`, `services.html`, `index-old.html`, `index-2020.html`,
   `css/`, `img/` and other folders), reachable by direct address.

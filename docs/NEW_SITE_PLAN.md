@@ -28,6 +28,8 @@ The new site presents the company and Diamond Core.
 | 2026-12-15 | Spam protection: traps plus Cloudflare's human check (option B). |
 | 2026-12-15 | The new kind of e-mail from Diamond Core is agreed (Tony: "I do agree"). |
 | 2026-12-15 | Browser tests with Playwright, the tool Diamond Core uses. |
+| 2026-12-15 | The old 2010–2020 files in the one.com web space are kept (Tony: "Don't delete"). |
+| 2026-12-15 | Visitor log: every page view hands Diamond Core a visit slip, kept in its SQLite Visitors Logbook, 90 days, no backup; the privacy pages say so. |
 
 ## Decisions still open
 

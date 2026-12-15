@@ -88,7 +88,8 @@ def footer(lang: str, t: dict, turnstile_key: str = "") -> str:
 """
 
 
-def home_page(lang: str, contact_endpoint: str, numbers_endpoint: str, turnstile_key: str) -> str:
+def home_page(lang: str, contact_endpoint: str, numbers_endpoint: str, turnstile_key: str,
+              visit_endpoint: str) -> str:
     t = C.TEXT[lang]
     h, w, who, n, a, c = t["hero"], t["why"], t["who"], t["nums"], t["about"], t["contact"]
     mail = f'<a href="mailto:{C.CONTACT_TO}">{C.CONTACT_TO}</a>'
@@ -107,7 +108,7 @@ def home_page(lang: str, contact_endpoint: str, numbers_endpoint: str, turnstile
     facts = "".join(f"<li><strong>{e(x)}</strong><span>{e(y)}</span></li>" for x, y in a["facts"])
     consent = e(c["consent"]).replace("{privacy}", f'<a href="{PRIVACY[lang]}">{e(c["privacy_link"])}</a>')
     return (head(lang, t["meta"]["title"], t["meta"]["description"], PAGES[lang], PAGES)
-            + "<body>\n" + header(lang, t, PAGES) + f"""<main>
+            + f'<body data-visit="{visit_endpoint}">\n' + header(lang, t, PAGES) + f"""<main>
 <section class="hero" id="diamond-core">
   <div class="wrap hero-grid">
     <div>
@@ -189,7 +190,7 @@ def home_page(lang: str, contact_endpoint: str, numbers_endpoint: str, turnstile
 """ + footer(lang, t, turnstile_key))
 
 
-def privacy_page(lang: str) -> str:
+def privacy_page(lang: str, visit_endpoint: str) -> str:
     t = C.TEXT[lang]
     p, co = t["privacy"], C.COMPANY
     to = f'<a href="mailto:{C.CONTACT_TO}">{C.CONTACT_TO}</a>'
@@ -200,7 +201,7 @@ def privacy_page(lang: str) -> str:
                  .replace("{to}", to).replace("{dpa}", dpa)
         + "</p>\n" for title, body in p["sections"])
     return (head(lang, f"{p['title']} — {co['name']}", p["title"], PRIVACY[lang], PRIVACY)
-            + "<body>\n" + header(lang, t, PRIVACY)
+            + f'<body data-visit="{visit_endpoint}">\n' + header(lang, t, PRIVACY)
             + f"""<main class="wrap narrow prose">
 <h1>{e(p['title'])}</h1>
 <p class="note">{e(p['updated'])}</p>
@@ -215,7 +216,8 @@ def sitemap() -> str:
 
 
 def build(out: Path, contact_endpoint: str = C.CONTACT_ENDPOINT,
-          numbers_endpoint: str = C.NUMBERS_ENDPOINT, turnstile_key: str = C.TURNSTILE_SITE_KEY) -> None:
+          numbers_endpoint: str = C.NUMBERS_ENDPOINT, turnstile_key: str = C.TURNSTILE_SITE_KEY,
+          visit_endpoint: str = C.VISIT_ENDPOINT) -> None:
     """Print the site into ``out``. The browser tests replace Diamond Core's addresses with a
     stand-in on this Mac and leave the human check out, so they never touch the internet."""
     if out.exists():
@@ -223,8 +225,9 @@ def build(out: Path, contact_endpoint: str = C.CONTACT_ENDPOINT,
     out.mkdir(parents=True)
     for lang in C.LANGUAGES:
         (out / PAGES[lang]).write_text(
-            home_page(lang, contact_endpoint, numbers_endpoint, turnstile_key), encoding="utf-8")
-        (out / PRIVACY[lang]).write_text(privacy_page(lang), encoding="utf-8")
+            home_page(lang, contact_endpoint, numbers_endpoint, turnstile_key, visit_endpoint),
+            encoding="utf-8")
+        (out / PRIVACY[lang]).write_text(privacy_page(lang, visit_endpoint), encoding="utf-8")
     for name in STATIC:
         shutil.copyfile(HERE / "static" / name, out / name)
     (out / "sitemap.xml").write_text(sitemap(), encoding="utf-8")

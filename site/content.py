@@ -27,6 +27,9 @@ CONTACT_TO = "info@diamondcore.app"
 # "I want it dynamic"); both under /api/ so Diamond Core's front-door robot filter lets them through.
 CONTACT_ENDPOINT = "https://diamondcore.app/api/technology-artisans/contact/"
 NUMBERS_ENDPOINT = "https://diamondcore.app/api/technology-artisans/numbers/"
+# Every page view hands Diamond Core a visit slip, filed in its Visitors Logbook (Tony,
+# 2026-12-15: "the most complete possible log on the new site").
+VISIT_ENDPOINT = "https://diamondcore.app/api/technology-artisans/visit/"
 
 # Cloudflare's "are you human?" check (Turnstile; Tony's option B): the PUBLIC key of the widget
 # Diamond Core's own form uses. The widget must list technology-artisans.eu among its hostnames.
@@ -137,11 +140,9 @@ TEXT["en"] = {
              "Technology Artisans SRL, {address}, VAT {vat}, is responsible for the personal data "
              "described here. You can reach us at {to}."],
             ["What we collect",
-             "Only what you type into the contact form: your name, your organisation, your email "
-             "address and your message. This site sets no cookies and uses no tracking or visitor statistics."],
+             "Two things. First, every visit: when you open a page, it tells Diamond Core, our own system, which page it is, the page that sent you here, your browser's language and your screen size. Diamond Core's front door records that with your internet address, the country and network it belongs to, and what your browser says it is (for example Chrome on a phone). Second, only if you write to us: what you type into the contact form — your name, your organisation, your email address and your message. This site sets no cookies."],
             ["Why",
-             "To answer your message. The legal basis is your own request and our legitimate interest "
-             "in answering it (Article 6(1)(b) and (f) of the GDPR)."],
+             "To count the visits and see where they come from, and to answer your message. The legal basis is our legitimate interest in knowing how our site is used and in answering you, and your own request when you write (Article 6(1)(b) and (f) of the GDPR)."],
             ["Who handles it",
              "The pages are served by one.com (Denmark). When you press Send, your message goes to "
              "Diamond Core, our own system, hosted by Hetzner (Germany). Diamond Core sends it as an "
@@ -149,9 +150,7 @@ TEXT["en"] = {
              "Before sending, Cloudflare's “are you human?” check (Turnstile) looks at your browser to stop robots. Cloudflare and Google may process it outside the European Union, under the safeguards "
              "they publish for that purpose."],
             ["How long",
-             "Diamond Core keeps a copy for 90 days, so that no message is lost if an email fails, and "
-             "then deletes it. The email stays in our mailbox as long as the conversation needs it, and "
-             "is deleted when you ask."],
+             "The record of each visit is kept 90 days, then deleted. Diamond Core keeps a copy of each message for 90 days, so that no message is lost if an email fails, and then deletes it. The email stays in our mailbox as long as the conversation needs it, and is deleted when you ask."],
             ["Your rights",
              "You may ask to see, correct or delete your data, or object to its use, by writing to {to}. "
              "You may also complain to the Belgian Data Protection Authority: {dpa}."],
@@ -255,11 +254,9 @@ TEXT["es"] = {
              "Technology Artisans SRL, {address}, IVA {vat}, es responsable de los datos personales "
              "descritos aquí. Puede escribirnos a {to}."],
             ["Qué recogemos",
-             "Solo lo que usted escribe en el formulario de contacto: su nombre, su organización, su "
-             "correo electrónico y su mensaje. Este sitio no usa cookies ni seguimiento ni estadísticas de visitas."],
+             "Dos cosas. Primero, cada visita: al abrir una página, esta comunica a Diamond Core, nuestro propio sistema, qué página es, la página que le trajo aquí, el idioma de su navegador y el tamaño de su pantalla. La puerta de entrada de Diamond Core lo registra con su dirección de internet, el país y la red a los que pertenece, y lo que su navegador dice ser (por ejemplo, Chrome en un móvil). Segundo, solo si nos escribe: lo que usted escribe en el formulario de contacto — su nombre, su organización, su correo electrónico y su mensaje. Este sitio no usa cookies."],
             ["Para qué",
-             "Para responder a su mensaje. La base legal es su propia solicitud y nuestro interés "
-             "legítimo en responderla (artículo 6, apartado 1, letras b) y f), del RGPD)."],
+             "Para contar las visitas y saber de dónde vienen, y para responder a su mensaje. La base legal es nuestro interés legítimo en saber cómo se usa nuestro sitio y en responderle, y su propia solicitud cuando nos escribe (artículo 6, apartado 1, letras b) y f), del RGPD)."],
             ["Quién lo trata",
              "Las páginas las sirve one.com (Dinamarca). Al pulsar Enviar, su mensaje llega a Diamond "
              "Core, nuestro propio sistema, alojado en Hetzner (Alemania). Diamond Core lo envía como "
@@ -267,9 +264,7 @@ TEXT["es"] = {
              "Antes del envío, la comprobación «¿es usted humano?» de Cloudflare (Turnstile) examina su navegador para frenar a los robots. Cloudflare y Google pueden tratarlo fuera de la Unión Europea, con las garantías que "
              "publican para ello."],
             ["Durante cuánto tiempo",
-             "Diamond Core guarda una copia durante 90 días, para que ningún mensaje se pierda si falla "
-             "un correo, y después la borra. El correo se queda en nuestro buzón mientras la conversación "
-             "lo necesite, y se borra cuando usted lo pida."],
+             "El registro de cada visita se guarda 90 días y después se borra. Diamond Core guarda una copia de cada mensaje durante 90 días, para que ningún mensaje se pierda si falla un correo, y después la borra. El correo se queda en nuestro buzón mientras la conversación lo necesite, y se borra cuando usted lo pida."],
             ["Sus derechos",
              "Puede pedir ver, corregir o borrar sus datos, u oponerse a su uso, escribiendo a {to}. "
              "También puede reclamar ante la Autoridad de Protección de Datos de Bélgica: {dpa}."],
@@ -373,12 +368,9 @@ TEXT["de"] = {
              "Verantwortlich für die hier beschriebenen personenbezogenen Daten ist Technology Artisans "
              "SRL, {address}, USt-IdNr. {vat}. Sie erreichen uns unter {to}."],
             ["Was wir erheben",
-             "Nur, was Sie in das Kontaktformular eingeben: Ihren Namen, Ihre Organisation, Ihre "
-             "E-Mail-Adresse und Ihre Nachricht. Diese Website setzt keine Cookies und verwendet weder "
-             "Tracking noch Besucherstatistiken."],
+             "Zweierlei. Erstens jeder Besuch: Wenn Sie eine Seite öffnen, teilt sie Diamond Core, unserem eigenen System, mit, welche Seite es ist, von welcher Seite Sie kamen, die Sprache Ihres Browsers und die Größe Ihres Bildschirms. Der Eingang von Diamond Core zeichnet das mit Ihrer Internetadresse auf, mit dem Land und dem Netz, zu dem sie gehört, und mit dem, was Ihr Browser über sich sagt (zum Beispiel Chrome auf einem Handy). Zweitens, nur wenn Sie uns schreiben: was Sie in das Kontaktformular eingeben — Ihren Namen, Ihre Organisation, Ihre E-Mail-Adresse und Ihre Nachricht. Diese Website setzt keine Cookies."],
             ["Wozu",
-             "Um Ihre Nachricht zu beantworten. Rechtsgrundlage sind Ihre eigene Anfrage und unser "
-             "berechtigtes Interesse an ihrer Beantwortung (Art. 6 Abs. 1 lit. b und f DSGVO)."],
+             "Um die Besuche zu zählen und zu sehen, woher sie kommen, und um Ihre Nachricht zu beantworten. Rechtsgrundlage ist unser berechtigtes Interesse daran, zu wissen, wie unsere Website genutzt wird, und Ihnen zu antworten, sowie Ihre eigene Anfrage, wenn Sie uns schreiben (Art. 6 Abs. 1 lit. b und f DSGVO)."],
             ["Wer sie verarbeitet",
              "Die Seiten werden von one.com (Dänemark) ausgeliefert. Wenn Sie auf Senden klicken, geht "
              "Ihre Nachricht an Diamond Core, unser eigenes System, gehostet bei Hetzner (Deutschland). "
@@ -386,9 +378,7 @@ TEXT["de"] = {
              "unser Postfach bei Google (Gmail) weiter. Vor dem Senden prüft Cloudflares „Sind Sie ein Mensch?“-Kontrolle (Turnstile) Ihren Browser, um Roboter abzuhalten. Cloudflare und Google können sie außerhalb der "
              "Europäischen Union verarbeiten, unter den Garantien, die sie dafür veröffentlichen."],
             ["Wie lange",
-             "Diamond Core bewahrt 90 Tage lang eine Kopie auf, damit keine Nachricht verloren geht, "
-             "wenn eine E-Mail scheitert, und löscht sie danach. Die E-Mail bleibt in unserem Postfach, "
-             "solange das Gespräch sie braucht, und wird auf Ihren Wunsch gelöscht."],
+             "Die Aufzeichnung jedes Besuchs wird 90 Tage aufbewahrt und dann gelöscht. Diamond Core bewahrt von jeder Nachricht 90 Tage lang eine Kopie auf, damit keine Nachricht verloren geht, wenn eine E-Mail scheitert, und löscht sie danach. Die E-Mail bleibt in unserem Postfach, solange das Gespräch sie braucht, und wird auf Ihren Wunsch gelöscht."],
             ["Ihre Rechte",
              "Sie können Auskunft, Berichtigung oder Löschung Ihrer Daten verlangen oder ihrer "
              "Verwendung widersprechen, indem Sie an {to} schreiben. Sie können sich auch bei der "
@@ -493,11 +483,9 @@ TEXT["it"] = {
              "Technology Artisans SRL, {address}, partita IVA {vat}, è titolare dei dati personali "
              "descritti qui. Potete scriverci a {to}."],
             ["Cosa raccogliamo",
-             "Solo ciò che scrivete nel modulo di contatto: nome, organizzazione, indirizzo e-mail e "
-             "messaggio. Questo sito non usa cookie, né tracciamento, né statistiche sui visitatori."],
+             "Due cose. Prima, ogni visita: quando aprite una pagina, questa comunica a Diamond Core, il nostro sistema, quale pagina è, la pagina da cui arrivate, la lingua del browser e la dimensione dello schermo. L’ingresso di Diamond Core lo registra con il vostro indirizzo internet, il paese e la rete a cui appartiene, e ciò che il browser dichiara di essere (per esempio Chrome su un telefono). Poi, solo se ci scrivete: ciò che scrivete nel modulo di contatto — nome, organizzazione, indirizzo e-mail e messaggio. Questo sito non usa cookie."],
             ["Perché",
-             "Per rispondere al vostro messaggio. La base giuridica è la vostra richiesta e il nostro "
-             "legittimo interesse a rispondervi (articolo 6, paragrafo 1, lettere b) e f), del GDPR)."],
+             "Per contare le visite e sapere da dove arrivano, e per rispondere al vostro messaggio. La base giuridica è il nostro legittimo interesse a sapere come viene usato il sito e a rispondervi, e la vostra richiesta quando ci scrivete (articolo 6, paragrafo 1, lettere b) e f), del GDPR)."],
             ["Chi li tratta",
              "Le pagine sono servite da one.com (Danimarca). Quando premete Invia, il messaggio arriva a "
              "Diamond Core, il nostro sistema, ospitato da Hetzner (Germania). Diamond Core lo invia come "
@@ -505,9 +493,7 @@ TEXT["it"] = {
              "(Gmail). Prima dell’invio, il controllo «sei una persona?» di Cloudflare (Turnstile) esamina il browser per fermare i robot. Cloudflare e Google possono trattarlo fuori dall’Unione europea, con le garanzie "
              "che pubblicano a questo scopo."],
             ["Per quanto tempo",
-             "Diamond Core conserva una copia per 90 giorni, perché nessun messaggio vada perso se un’e-mail "
-             "non parte, e poi la cancella. L’e-mail resta nella nostra casella finché la conversazione ne "
-             "ha bisogno, e viene cancellata su vostra richiesta."],
+             "La registrazione di ogni visita è conservata 90 giorni e poi cancellata. Diamond Core conserva una copia di ogni messaggio per 90 giorni, perché nessun messaggio vada perso se un’e-mail non parte, e poi la cancella. L’e-mail resta nella nostra casella finché la conversazione ne ha bisogno, e viene cancellata su vostra richiesta."],
             ["I vostri diritti",
              "Potete chiedere di vedere, correggere o cancellare i vostri dati, od opporvi al loro uso, "
              "scrivendo a {to}. Potete anche presentare reclamo all’Autorità belga per la protezione dei "
