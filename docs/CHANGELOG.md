@@ -1,5 +1,27 @@
 # Changelog
 
+## Task 7 — Visitor log for the new site; the old one.com files kept
+
+**Started:** 2026-12-15 20:13:20 · **Finished:** 2026-12-15 20:35:30 · **Duration:** 00:22:10
+
+- Tony asked for the old files at one.com to be deleted; shown the 12 items
+  (two of them personal 2014 pages still reachable at tony-old. and
+  gossip-girl-old.technology-artisans.eu) and told one.com has no bin, he chose
+  "Don't delete". Nothing was deleted.
+- Tony: "the most complete possible log on the new site … how many visits I
+  receive, from where, what browser, mobile/desktop … SQLite". Every page now
+  hands Diamond Core a visit slip (`site/static/site.js`, `<body data-visit>`):
+  the page, the page that sent the visitor, the browser's language and the
+  screen. Diamond Core's front door records it with the address, country,
+  network and browser, and its hourly run files it in the SQLite Visitors
+  Logbook, table `company_site_visits`, views 16–19 (diamond-core #3026).
+- The privacy pages, in the four languages, now say what is recorded about
+  each visit, why, and that it is kept 90 days.
+
+Tests: `tests/test_site_build.py` (2 new), `tests/test_site_e2e.py` (1 new: a
+page view and a click to the privacy page hand over two slips with the right
+details).
+
 ## Task 6 — The new site is live
 
 **Started:** 2026-12-15 19:57:54 · **Finished:** 2026-12-15 20:08:06 · **Duration:** 00:10:12

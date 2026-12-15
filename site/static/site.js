@@ -1,9 +1,11 @@
 // technology-artisans.eu — the page's only script.
 // 1. First visit to the English page from a Spanish, German or Italian browser:
 //    open that language once. A language picked by hand is remembered.
-// 2. The numbers are asked of Diamond Core on every visit; the printed ones stay when it
+// 2. Every page view hands Diamond Core a visit slip: the page, the page that sent the
+//    visitor, the browser's language, the screen. Its Visitors Logbook files it.
+// 3. The numbers are asked of Diamond Core on every visit; the printed ones stay when it
 //    does not answer.
-// 3. The contact form hands the message to Diamond Core without leaving the page,
+// 4. The contact form hands the message to Diamond Core without leaving the page,
 //    and always tells the visitor what happened: sent, check the fields, or failed.
 (function () {
   "use strict";
@@ -29,6 +31,20 @@
       location.replace(PAGES[wanted] + location.hash);
       return;
     }
+  }
+
+  var slip = document.body.dataset.visit;
+  if (slip && window.fetch) {
+    var page = location.pathname.split("/").pop() || "index.html";
+    var details = new URLSearchParams({
+      page: page,
+      from: document.referrer || "",
+      lang: navigator.language || "",
+      screen: (window.screen ? screen.width + "x" + screen.height : "")
+    });
+    fetch(slip + "?" + details.toString(),
+          { mode: "no-cors", credentials: "omit", keepalive: true, cache: "no-store" })
+      .catch(function () { /* a lost slip is a visit not counted, never a broken page */ });
   }
 
   var numbers = document.getElementById("numbers");

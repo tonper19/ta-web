@@ -39,6 +39,7 @@ class FakeDiamondCore(BaseHTTPRequestHandler):
     numbers = {"games": 50000, "countries": 31, "languages": 9, "disciplines": 6}
     contact_status = 200
     received = []
+    slips = []
 
     def log_message(self, *args):
         pass
@@ -65,7 +66,13 @@ class FakeDiamondCore(BaseHTTPRequestHandler):
         self.end_headers()
 
     def do_GET(self):
-        if self.path == "/numbers":
+        if self.path.startswith("/visit?"):
+            from urllib.parse import parse_qs, urlsplit
+            type(self).slips.append({k: v[0] for k, v in parse_qs(urlsplit(self.path).query).items()})
+            self.send_response(204)
+            self._cors()
+            self.end_headers()
+        elif self.path == "/numbers":
             cls = type(self)
             self._json(cls.numbers_status, cls.numbers if cls.numbers_status == 200 else {"ok": False})
         else:
@@ -93,7 +100,8 @@ class SiteInTheBrowserTest(unittest.TestCase):
         cls.dc = _serve(FakeDiamondCore)
         dc = f"http://127.0.0.1:{cls.dc.server_port}"
         build.build(cls.tmp / "dist", contact_endpoint=f"{dc}/contact",
-                    numbers_endpoint=f"{dc}/numbers", turnstile_key="")
+                    numbers_endpoint=f"{dc}/numbers", turnstile_key="",
+                    visit_endpoint=f"{dc}/visit")
         quiet = type("Quiet", (SimpleHTTPRequestHandler,), {"log_message": lambda *a: None})
         cls.site = _serve(partial(quiet, directory=str(cls.tmp / "dist")))
         cls.base = f"http://127.0.0.1:{cls.site.server_port}"
@@ -114,6 +122,7 @@ class SiteInTheBrowserTest(unittest.TestCase):
         FakeDiamondCore.numbers_status = 200
         FakeDiamondCore.contact_status = 200
         FakeDiamondCore.received = []
+        FakeDiamondCore.slips = []
 
     def open(self, page_name, locale="en-GB"):
         context = self.browser.new_context(locale=locale)
@@ -191,6 +200,21 @@ class SiteInTheBrowserTest(unittest.TestCase):
         self.fill(page)
         page.click('#contact-form button[type="submit"]')
         expect(page.locator("#form-failed")).to_be_visible()
+
+    # The visitor log
+
+    def test_every_page_view_hands_diamond_core_a_visit_slip(self):
+        page = self.open("de.html", locale="de-DE")
+        page.wait_for_load_state("networkidle")
+        page.click('footer a[href="privacy-de.html"]')
+        page.wait_for_load_state("networkidle")
+        pages = [s["page"] for s in FakeDiamondCore.slips]
+        self.assertEqual(pages, ["de.html", "privacy-de.html"])
+        first, second = FakeDiamondCore.slips
+        self.assertEqual(first["lang"], "de-DE")
+        self.assertRegex(first["screen"], r"^\d+x\d+$")
+        self.assertEqual(first.get("from", ""), "")
+        self.assertEqual(second["from"], f"{self.base}/de.html")
 
     # The languages
 
