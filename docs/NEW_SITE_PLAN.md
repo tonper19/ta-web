@@ -14,13 +14,15 @@ The new site presents the company and Diamond Core.
 |---|---|
 | 2026-12-15 | The current site is removed completely; nothing of it is reused. |
 | 2026-12-15 | DigitalOcean leaves the project. New provider: "maybe Hetzner, like Diamond Core". |
+| 2026-12-15 | The old site goes offline now (Tony: nobody looks at it). Done: the 4 DigitalOcean name records were deleted at one.com. |
+| 2026-12-15 | Until the new site exists, a simple holding page (`holding/index.html`) is shown, served by one.com web hosting. |
 
 ## Decisions still open
 
 | # | Question | Options |
 |---|---|---|
-| D1 | Where the pages live | (a) own small Hetzner server; (b) on Diamond Core's Hetzner server; (c) Cloudflare Pages, no server at all |
-| D2 | Who keeps the address book (DNS) | keep one.com, or move to Cloudflare like diamondcore.app |
+| D1 | Where the pages live | (a) own small Hetzner server; (b) on Diamond Core's Hetzner server; (c) Cloudflare Pages, no server at all; (d) one.com web hosting, already paid, padlock included |
+| D2 | Who keeps the address book (DNS) | keep one.com (recommended: moving it switches off one.com email), or move to Cloudflare like diamondcore.app |
 | D3 | What the site says | pages, languages, how much about Diamond Core |
 
 Notes for D1:
@@ -33,8 +35,14 @@ Notes for D1:
   touch diamondcore.app. Not recommended.
 - (c) free, padlock automatic, nothing to update, same company as
   Diamond Core's address book. A contact form needs a small extra piece.
+- (d) found on 2026-12-15: the one.com plan Tony already pays for includes
+  web hosting with an automatic padlock. No extra cost, nothing to update.
+  It serves plain pages; a contact form needs a small extra piece here too.
 
-## Step 1 — Know what we own (one.com account)
+## Step 1 — Know what we own (one.com account) — DONE 2026-12-15
+
+Findings: `docs/SITE_TECHNICAL_INFO.md`, section 2. Left open: two-step
+login is off; SPF and DMARC are not published; what Office 365 is used for.
 
 Tony logs in to one.com; Claude can walk through it with him.
 
