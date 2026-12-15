@@ -1,5 +1,21 @@
 # Changelog
 
+## Task 4 — DigitalOcean website server destroyed
+
+**Started:** 2026-12-15 18:23:18 · **Finished:** 2026-12-15 18:31:33 · **Duration:** 00:08:15
+
+- Before deleting, checked from the DigitalOcean panel and from outside:
+  `ubuntu-techart` (64.225.75.149) had only ports 22 and 80 open, served
+  only technology-artisans.eu, had no extra disks or snapshots, and nothing
+  else of Tony's pointed to it. Its files could not be inspected.
+- With Tony's explicit choice ("delete now, no copy"), the server was
+  destroyed. It no longer answers; the holding page is unaffected.
+- DigitalOcean keeps its 4 weekly backups until about 2027-01-10.
+- The other servers in the same account (`metabase.sabr`, `ubuntu1`) and
+  its managed database belong to other projects and were not touched.
+- Docs updated: `SITE_TECHNICAL_INFO.md`, `PROJECT_STATUS.md`,
+  `NEW_SITE_PLAN.md`. Tests: 3 more in `tests/test_project_docs.py`.
+
 ## Task 3 — Old site offline, holding page live, one.com account mapped
 
 **Started:** 2026-12-15 17:56:18 · **Finished:** 2026-12-15 18:21:17 · **Duration:** 00:24:59
