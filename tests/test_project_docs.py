@@ -111,5 +111,15 @@ class TheSiteIsLiveTest(unittest.TestCase):
         self.assertIn("## Step 5 — Switch over, then switch off — DONE 2026-12-15", text)
 
 
+class TheSiteIsWatchedTest(unittest.TestCase):
+    """Tony, 2026-12-15: "I would like to have a warning if the site is down"."""
+
+    def test_the_outside_watch_is_written_down(self):
+        text = (ROOT / "docs" / "SITE_TECHNICAL_INFO.md").read_text()
+        self.assertIn("## 9. Watching from outside", text)
+        for fact in ("UptimeRobot", "Technology Artisans Website", "every 5 minutes"):
+            self.assertIn(fact, text)
+
+
 if __name__ == "__main__":
     unittest.main()
