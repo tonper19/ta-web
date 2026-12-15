@@ -97,5 +97,19 @@ class DigitalOceanServerDeletedTest(unittest.TestCase):
             self.assertIn(other, text)
 
 
+class TheSiteIsLiveTest(unittest.TestCase):
+    """The new site went live on 2026-12-15; the notes must not still say otherwise."""
+
+    def test_the_status_says_live_and_nothing_still_waits_for_the_upload(self):
+        text = (ROOT / "docs" / "PROJECT_STATUS.md").read_text()
+        self.assertIn("live since 2026-12-15", text)
+        for stale in ("not uploaded", "Not live until", "shows a holding page"):
+            self.assertNotIn(stale, text)
+
+    def test_the_plan_marks_step_5_done(self):
+        text = (ROOT / "docs" / "NEW_SITE_PLAN.md").read_text()
+        self.assertIn("## Step 5 — Switch over, then switch off — DONE 2026-12-15", text)
+
+
 if __name__ == "__main__":
     unittest.main()

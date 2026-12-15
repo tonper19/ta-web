@@ -1,5 +1,23 @@
 # Changelog
 
+## Task 6 — The new site is live
+
+**Started:** 2026-12-15 19:57:54 · **Finished:** 2026-12-15 20:08:06 · **Duration:** 00:10:12
+
+Tony: "merged, let's finish this right away" and "you do ALL the rest".
+
+| Step | Result |
+|---|---|
+| Diamond Core #3025 deployed | diamondcore.app answered the numbers door at 20:05:15: 40,682 games, 29 countries, 9 languages, 6 disciplines, only to technology-artisans.eu |
+| Cloudflare Turnstile | technology-artisans.eu added to the widget "Diamond Core contact" (now 4 hostnames; the other 3 untouched). The box shows "Success!" on the live page |
+| Upload | 14 files built from master, uploaded through the one.com File Manager at 20:06; only `index.html` (the holding page) was overwritten. `.htaccess` read first: 2010 FrontPage settings, no redirects |
+| Live check | `tests/test_live_site.py`: every page served as built on both addresses; Diamond Core's numbers given to the site |
+| Real test message | Sent through the live form at 20:07:04: kept on diamondcore.app marked technology-artisans.eu, no `contact_form_email_failed` alarm |
+
+- `docs/PROJECT_STATUS.md`: live, how to upload a change, the old files still in
+  the web space. `docs/NEW_SITE_PLAN.md`: step 5 done.
+- Tests: 2 more in `tests/test_project_docs.py`.
+
 ## Task 5 — The new site: four languages, live numbers, a contact form through Diamond Core
 
 **Started:** 2026-12-15 18:36:33 · **Finished:** 2026-12-15 19:51:07 · **Duration:** 01:14:34
