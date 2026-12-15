@@ -17,6 +17,13 @@ The new site presents the company and Diamond Core.
 | 2026-12-15 | The old site goes offline now (Tony: nobody looks at it). Done: the 4 DigitalOcean name records were deleted at one.com. |
 | 2026-12-15 | Until the new site exists, a simple holding page (`holding/index.html`) is shown, served by one.com web hosting. |
 
+| 2026-12-15 | Site content: the company behind Diamond Core (Tony's choice). |
+| 2026-12-15 | Languages: English, Spanish, German, Italian. |
+| 2026-12-15 | Hosting: one.com web hosting, already paid. |
+| 2026-12-15 | Contact form (not just an email link). No PHP, ever (Tony: "do not EVER select a technology without ASKING me first"). |
+| 2026-12-15 | The form's message is received by Diamond Core itself (option A); the visitor stays on technology-artisans.eu. |
+| 2026-12-15 | The pages are printed from one text file by a small Python script, standard library only (option 1). |
+
 ## Decisions still open
 
 | # | Question | Options |
