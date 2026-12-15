@@ -1,5 +1,25 @@
 # Changelog
 
+## Task 3 — Old site offline, holding page live, one.com account mapped
+
+**Started:** 2026-12-15 17:56:18 · **Finished:** 2026-12-15 18:21:17 · **Duration:** 00:24:59
+
+- one.com account checked with Tony logged in: the domain is part of the
+  yearly "Beginner" hosting plan and renews automatically (current period
+  ends 2027-08-17); web hosting with a free padlock is already paid for.
+- With Tony's approval, the four name records that sent the site to the
+  DigitalOcean server were deleted. The old site is offline.
+- `holding/index.html`: a one-page holding site (company name, "new site
+  on its way", info@ address), uploaded to the one.com web space; the 2020
+  draft there was renamed `index-2020.html`, not deleted.
+- `docs/SITE_TECHNICAL_INFO.md` rewritten with the account facts, without
+  private details (the repository is public); `docs/NEW_SITE_PLAN.md` and
+  `docs/PROJECT_STATUS.md` updated.
+- Found: SPF and DMARC are shown "on" in the panel but are not published;
+  two-step login is off.
+- Tests: `tests/test_holding_page.py` (6) and the opt-in end-to-end check
+  `tests/test_live_site.py` (passes against the live site).
+
 ## Task 2 — Plan for the new site, and Diamond Core kept in view
 
 **Started:** 2026-12-15 17:39:04 · **Finished:** 2026-12-15 17:40:27 · **Duration:** 00:01:23
