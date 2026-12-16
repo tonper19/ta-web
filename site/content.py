@@ -55,9 +55,9 @@ TEXT["en"] = {
     "nav": {"product": "Diamond Core", "about": "About us", "contact": "Contact",
             "languages": "Language"},
     "hero": {
-        "kicker": "The company behind Diamond Core",
+        "kicker": "The company behind Diamond Core · Baseball\u00a0&\u00a0softball",
         "h1": "Your whole season.<br>One place.",
-        "sub": "Fixtures, rosters, live scoring, standings and statistics in a single system "
+        "sub": "League management for baseball and softball. Fixtures, rosters, live scoring, standings and statistics in a single system "
                "shared by your federation, your clubs and your public.",
         "cta_dc": "Discover Diamond Core",
         "cta_contact": "Talk to us",
@@ -110,7 +110,7 @@ TEXT["en"] = {
         "h": "Technology Artisans SRL",
         "p1": "We are a software company in Brussels, founded in 2009. Our name holds the two things "
               "we care about: technology, and the craft of making it well by hand.",
-        "p2": "Diamond Core is our work from end to end. We design it, build it and run it, and we "
+        "p2": "Diamond Core, our platform for baseball and softball federations, is our work from end to end. We design it, build it and run it, and we "
               "work directly with the federations and leagues that use it.",
         "facts": [["2009", "founded"], ["Brussels", "Belgium"]],
     },
@@ -168,9 +168,9 @@ TEXT["es"] = {
     "nav": {"product": "Diamond Core", "about": "Quiénes somos", "contact": "Contacto",
             "languages": "Idioma"},
     "hero": {
-        "kicker": "La empresa detrás de Diamond Core",
+        "kicker": "La empresa detrás de Diamond Core · Béisbol\u00a0y\u00a0sóftbol",
         "h1": "Toda su temporada.<br>En un solo lugar.",
-        "sub": "Calendarios, plantillas, anotación en directo, clasificaciones y estadísticas en un único "
+        "sub": "Gestión de ligas de béisbol y sóftbol. Calendarios, plantillas, anotación en directo, clasificaciones y estadísticas en un único "
                "sistema que comparten su federación, sus clubes y su público.",
         "cta_dc": "Descubra Diamond Core",
         "cta_contact": "Hable con nosotros",
@@ -224,7 +224,7 @@ TEXT["es"] = {
         "h": "Technology Artisans SRL",
         "p1": "Somos una empresa de software de Bruselas, fundada en 2009. Nuestro nombre reúne lo que "
               "nos importa: la tecnología y el oficio de hacerla bien, a mano.",
-        "p2": "Diamond Core es obra nuestra de principio a fin. Lo diseñamos, lo construimos y lo "
+        "p2": "Diamond Core, nuestra plataforma para federaciones de béisbol y sóftbol, es obra nuestra de principio a fin. Lo diseñamos, lo construimos y lo "
               "operamos, y trabajamos directamente con las federaciones y ligas que lo usan.",
         "facts": [["2009", "fundación"], ["Bruselas", "Bélgica"]],
     },
@@ -282,9 +282,9 @@ TEXT["de"] = {
     "nav": {"product": "Diamond Core", "about": "Über uns", "contact": "Kontakt",
             "languages": "Sprache"},
     "hero": {
-        "kicker": "Das Unternehmen hinter Diamond Core",
+        "kicker": "Das Unternehmen hinter Diamond Core · Baseball\u00a0&\u00a0Softball",
         "h1": "Ihre ganze Saison.<br>An einem Ort.",
-        "sub": "Spielpläne, Kader, Live-Scoring, Tabellen und Statistiken in einem einzigen System, das "
+        "sub": "Ligaverwaltung für Baseball und Softball. Spielpläne, Kader, Live-Scoring, Tabellen und Statistiken in einem einzigen System, das "
                "Ihr Verband, Ihre Vereine und Ihr Publikum gemeinsam nutzen.",
         "cta_dc": "Diamond Core entdecken",
         "cta_contact": "Sprechen Sie mit uns",
@@ -338,7 +338,7 @@ TEXT["de"] = {
         "h": "Technology Artisans SRL",
         "p1": "Wir sind ein Softwareunternehmen in Brüssel, gegründet 2009. Unser Name vereint, was uns "
               "wichtig ist: Technologie und das Handwerk, sie sorgfältig von Hand zu bauen.",
-        "p2": "Diamond Core ist von Anfang bis Ende unsere Arbeit. Wir entwerfen, entwickeln und betreiben "
+        "p2": "Diamond Core, unsere Plattform für Baseball- und Softballverbände, ist von Anfang bis Ende unsere Arbeit. Wir entwerfen, entwickeln und betreiben "
               "es, und wir arbeiten direkt mit den Verbänden und Ligen, die es nutzen.",
         "facts": [["2009", "gegründet"], ["Brüssel", "Belgien"]],
     },
@@ -397,9 +397,9 @@ TEXT["it"] = {
     "nav": {"product": "Diamond Core", "about": "Chi siamo", "contact": "Contatti",
             "languages": "Lingua"},
     "hero": {
-        "kicker": "L’azienda dietro Diamond Core",
+        "kicker": "L’azienda dietro Diamond Core · Baseball\u00a0e\u00a0softball",
         "h1": "Tutta la stagione.<br>In un unico posto.",
-        "sub": "Calendari, roster, punteggio in diretta, classifiche e statistiche in un solo sistema, "
+        "sub": "Gestione dei campionati di baseball e softball. Calendari, roster, punteggio in diretta, classifiche e statistiche in un solo sistema, "
                "condiviso da federazione, società e pubblico.",
         "cta_dc": "Scopri Diamond Core",
         "cta_contact": "Parla con noi",
@@ -453,7 +453,7 @@ TEXT["it"] = {
         "h": "Technology Artisans SRL",
         "p1": "Siamo un’azienda di software di Bruxelles, fondata nel 2009. Il nostro nome riunisce ciò "
               "che ci sta a cuore: la tecnologia e il mestiere di farla bene, a mano.",
-        "p2": "Diamond Core è opera nostra dall’inizio alla fine. Lo progettiamo, lo costruiamo e lo "
+        "p2": "Diamond Core, la nostra piattaforma per le federazioni di baseball e softball, è opera nostra dall’inizio alla fine. Lo progettiamo, lo costruiamo e lo "
               "gestiamo, e lavoriamo direttamente con le federazioni e le leghe che lo usano.",
         "facts": [["2009", "fondazione"], ["Bruxelles", "Belgio"]],
     },

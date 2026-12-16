@@ -1,5 +1,27 @@
 # Changelog
 
+## Task 11 — Baseball and softball named at the top of the page
+
+**Started:** 2026-12-16 15:30:45 · **Finished:** 2026-12-16 16:10:38 · **Duration:** 00:39:53
+
+Tony: "nowhere mentions what type of sports Diamond Core manages: baseball and
+softball"; wording approved, "Italian is one of the languages, not to be
+forgotten".
+
+- In English, Spanish, German and Italian: the line above the headline ends
+  "· Baseball & softball" (kept on one line), the line under the headline
+  starts "League management for baseball and softball.", and "About us" says
+  "Diamond Core, our platform for baseball and softball federations, …".
+- Diamond Core's footer now links back here ("A product of Technology
+  Artisans SRL"), in its own pull request.
+- Tests: `tests/test_site_content.py` (1 new), `tests/test_site_e2e.py`
+  (1 new: the four pages, read in a browser before scrolling),
+  `tests/test_project_docs.py` (1 new). `tests/test_site_build.py` compared
+  raw text with the page; it now compares the page's own form ("&" is
+  written "&amp;").
+- Upload after the merge: the four pages `index.html`, `es.html`, `de.html`,
+  `it.html` from `dist/`.
+
 ## Task 10 — The 24 test pings removed from the visitor log
 
 **Started:** 2026-12-16 08:49:07 · **Finished:** 2026-12-16 08:50:00 · **Duration:** 00:00:53

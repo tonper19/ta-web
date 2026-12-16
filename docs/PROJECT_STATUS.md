@@ -1,6 +1,6 @@
 # Project status
 
-_Last updated: 2026-12-15_
+_Last updated: 2026-12-16_
 
 ## Current state
 
@@ -26,6 +26,11 @@ _Last updated: 2026-12-15_
   on the Mac through views 16 to 19 (Desktop shortcut, DB Browser for SQLite).
   The 24 test pings (page `check`) were removed on 2026-12-16 at Tony's
   request; 15 real visits remained.
+- The sport is named where a visitor looks first (2026-12-16, Tony): the
+  line above the headline, the line under it and "About us" say baseball and
+  softball, in all four languages. Diamond Core's footer links back to the
+  site ("A product of Technology Artisans SRL"), diamond-core PR (see the
+  changelog).
 - UptimeRobot: "Technology Artisans Website" up; Diamond Core's four checks
   that were falsely red for 54 days are paused (Tony's request).
 
@@ -43,6 +48,7 @@ _Last updated: 2026-12-15_
 | New site: four languages, live numbers, contact form through Diamond Core, Cloudflare human check, privacy pages | 2026-12-15 (live) |
 | Browser tests (Playwright) against a stand-in for Diamond Core | 2026-12-15 |
 | Outside watch: UptimeRobot checks https://technology-artisans.eu every 5 minutes and e-mails Tony | 2026-12-15 |
+| Baseball and softball named at the top of every page and in "About us" | 2026-12-16 |
 | Visitor log: every page view hands Diamond Core a visit slip, filed in its SQLite Visitors Logbook (`company_site_visits`, views 16–19; 90 days, no backup) | 2026-12-15 |
 
 ## Known limitations

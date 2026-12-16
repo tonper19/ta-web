@@ -226,6 +226,20 @@ class SiteInTheBrowserTest(unittest.TestCase):
         page.goto(f"{self.base}/index.html")
         expect(page).to_have_url(f"{self.base}/index.html")
 
+    def test_the_visitor_sees_baseball_and_softball_before_scrolling(self):
+        # Spanish spells the two sports its own way.
+        for page_name, locale, words in (("index.html", "en-GB", ("baseball", "softball")),
+                                         ("es.html", "es-ES", ("béisbol", "sóftbol")),
+                                         ("de.html", "de-DE", ("baseball", "softball")),
+                                         ("it.html", "it-IT", ("baseball", "softball"))):
+            with self.subTest(page=page_name):
+                page = self.open(page_name, locale=locale)
+                for selector in (".kicker", ".sub"):
+                    line = page.locator(selector).first
+                    expect(line).to_be_in_viewport()
+                    for word in words:
+                        expect(line).to_contain_text(word, ignore_case=True)
+
     def test_the_privacy_page_opens_from_the_footer(self):
         page = self.open("it.html", locale="it-IT")
         page.click('footer a[href="privacy-it.html"]')

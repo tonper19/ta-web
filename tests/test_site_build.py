@@ -6,6 +6,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from html import escape
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -64,7 +65,8 @@ class BuildTest(unittest.TestCase):
             with self.subTest(lang=lang):
                 html, _ = self.page(name)
                 self.assertIn(f'<html lang="{lang}">', html)
-                self.assertIn(content.TEXT[lang]["hero"]["kicker"], html)
+                # The page writes text the web way ("&" becomes "&amp;"), so compare that form.
+                self.assertIn(escape(content.TEXT[lang]["hero"]["kicker"], quote=False), html)
 
     def test_each_page_links_to_all_four_languages(self):
         for name in PAGES.values():
