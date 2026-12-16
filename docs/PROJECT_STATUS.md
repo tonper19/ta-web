@@ -28,9 +28,9 @@ _Last updated: 2026-12-16_
   request; 15 real visits remained.
 - The sport is named where a visitor looks first (2026-12-16, Tony): the
   line above the headline, the line under it and "About us" say baseball and
-  softball, in all four languages. Diamond Core's footer links back to the
-  site ("A product of Technology Artisans SRL"), diamond-core PR (see the
-  changelog).
+  softball, in all four languages; live since 2026-12-16 16:48 (Lisbon
+  time). Diamond Core's footer links back to the site ("A product of
+  Technology Artisans SRL"), diamond-core #3033, live since 16:27 UTC.
 - UptimeRobot: "Technology Artisans Website" up; Diamond Core's four checks
   that were falsely red for 54 days are paused (Tony's request).
 

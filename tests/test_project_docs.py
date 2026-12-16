@@ -142,6 +142,11 @@ class TheSportIsNamedTest(unittest.TestCase):
         text = (ROOT / "docs" / "PROJECT_STATUS.md").read_text()
         self.assertIn("The sport is named where a visitor looks first", text)
 
+    def test_the_status_says_it_is_live_and_where_the_link_back_is(self):
+        text = (ROOT / "docs" / "PROJECT_STATUS.md").read_text()
+        self.assertIn("live since 2026-12-16 16:48", text)
+        self.assertIn("diamond-core #3033", text)
+
 
 if __name__ == "__main__":
     unittest.main()
