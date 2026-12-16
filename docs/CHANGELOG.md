@@ -1,5 +1,22 @@
 # Changelog
 
+## Task 12 — The baseball and softball pages uploaded
+
+**Started:** 2026-12-16 16:45:18 · **Finished:** 2026-12-16 16:49:54 · **Duration:** 00:04:36
+
+Tony: "merged #11, upload the pages to one.com and check".
+
+- Built from master (`5fb01ec`); compared with the live site file by file:
+  only `index.html`, `es.html`, `de.html`, `it.html` differed.
+- The one.com File Manager first would not load (empty folder, Upload
+  switched off, "Connecting… Retry" in the panel). On Tony's "try again" it
+  worked: the four pages were overwritten at 16:48 (Lisbon time).
+- Check: the four live pages are byte-for-byte the built ones;
+  `LIVE_SITE_CHECK=1 python3 -m unittest tests.test_live_site` OK.
+- Diamond Core #3033 (the footer link back here) was merged at 16:27 UTC
+  and seen live on diamondcore.app and fcbs.diamondcore.app.
+- `docs/PROJECT_STATUS.md`. Tests: 1 more in `tests/test_project_docs.py`.
+
 ## Task 11 — Baseball and softball named at the top of the page
 
 **Started:** 2026-12-16 15:30:45 · **Finished:** 2026-12-16 16:10:38 · **Duration:** 00:39:53
