@@ -1,5 +1,19 @@
 # Changelog
 
+## Task 10 — The 24 test pings removed from the visitor log
+
+**Started:** 2026-12-16 08:49:07 · **Finished:** 2026-12-16 08:50:00 · **Duration:** 00:00:53
+
+Tony: "remove the 24 test pings".
+
+- On the server, in Diamond Core's Visitors Logbook, the 24 rows of page
+  `check` in `company_site_visits` were deleted in one step that refused to
+  finish unless exactly 24 went. 15 real visits remain (2026-12-15 21:47 to
+  2026-12-16 06:24, Spanish time). They cannot come back: the filing moves
+  forward with a mark and never rereads old lines.
+- The Mac's copy shows the change after the next hourly run (at :05).
+- `docs/PROJECT_STATUS.md`. Tests: 1 more in `tests/test_project_docs.py`.
+
 ## Task 9 — Everything finished: the visitor log works, UptimeRobot tells the truth
 
 **Started:** 2026-12-15 23:15:25 · **Finished:** 2026-12-15 23:34:26 · **Duration:** 00:19:01

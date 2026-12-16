@@ -24,7 +24,8 @@ _Last updated: 2026-12-15_
 - The visitor log works since 2026-12-15 (23:21 UTC): every page view is
   filed in Diamond Core's Visitors Logbook, table `company_site_visits`, read
   on the Mac through views 16 to 19 (Desktop shortcut, DB Browser for SQLite).
-  The 24 rows of page `check` that day are the developer's test pings.
+  The 24 test pings (page `check`) were removed on 2026-12-16 at Tony's
+  request; 15 real visits remained.
 - UptimeRobot: "Technology Artisans Website" up; Diamond Core's four checks
   that were falsely red for 54 days are paused (Tony's request).
 
