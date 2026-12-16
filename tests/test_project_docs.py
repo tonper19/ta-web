@@ -129,6 +129,11 @@ class TheVisitorLogWorksTest(unittest.TestCase):
         self.assertIn("The visitor log works since 2026-12-15", text)
         self.assertIn("views 16", text)
 
+    def test_the_status_says_the_test_pings_were_removed(self):
+        text = (ROOT / "docs" / "PROJECT_STATUS.md").read_text()
+        self.assertIn("The 24 test pings (page `check`) were removed", text)
+        self.assertNotIn("are the developer's test pings", text)
+
 
 if __name__ == "__main__":
     unittest.main()
