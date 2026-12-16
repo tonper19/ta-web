@@ -21,6 +21,13 @@ _Last updated: 2026-12-15_
   decisions taken and the open ones are in `docs/NEW_SITE_PLAN.md`.
 - The site exists for Diamond Core (`/Users/tony/development/diamond-core`).
 
+- The visitor log works since 2026-12-15 (23:21 UTC): every page view is
+  filed in Diamond Core's Visitors Logbook, table `company_site_visits`, read
+  on the Mac through views 16 to 19 (Desktop shortcut, DB Browser for SQLite).
+  The 24 rows of page `check` that day are the developer's test pings.
+- UptimeRobot: "Technology Artisans Website" up; Diamond Core's four checks
+  that were falsely red for 54 days are paused (Tony's request).
+
 ## Capabilities
 
 | Capability | Since |

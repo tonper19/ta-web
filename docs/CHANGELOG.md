@@ -1,5 +1,21 @@
 # Changelog
 
+## Task 9 — Everything finished: the visitor log works, UptimeRobot tells the truth
+
+**Started:** 2026-12-15 23:15:25 · **Finished:** 2026-12-15 23:34:26 · **Duration:** 00:19:01
+
+Tony: "go ahead with the proper fix and finish EVERYTHING. Pause the 4
+false-alarm UptimeRobot checks, yes".
+
+- Diamond Core's fixed logbook program (#3028) installed and run once by hand
+  (5 min 48 s, no problem): the site's visits are filed in
+  `company_site_visits` — 32 that day, of which 24 are test pings of page
+  `check` — and the Mac's copy has all 19 views, views 1 and 5 back.
+- UptimeRobot: Diamond Core's four checks that were falsely red for 54 days
+  paused; 10 up, 4 paused, 0 down; "Technology Artisans Website" up.
+- Diamond Core's record: diamond-core #3029.
+- `docs/PROJECT_STATUS.md`. Tests: 1 more in `tests/test_project_docs.py`.
+
 ## Task 8 — Visitor log live on the site; an outside watch; the logbook jam
 
 **Started:** 2026-12-15 20:39:33 · **Finished:** 2026-12-15 22:44:20 · **Duration:** 02:04:47
