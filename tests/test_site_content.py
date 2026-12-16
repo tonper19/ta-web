@@ -61,6 +61,22 @@ class ContentTest(unittest.TestCase):
             for path, value in _leaves(content.TEXT[lang]):
                 self.assertNotIn("SPRL", str(value), f"{lang}{path}")
 
+    def test_the_sport_is_named_at_the_top_and_in_about_us(self):
+        """Tony, 2026-12-16: the site never said which sports Diamond Core manages.
+
+        The line above the headline, the line under it and "About us" each name
+        baseball and softball, in every language.
+        """
+        # Spanish spells the two sports its own way; the other three use the English words.
+        words = {"en": ("baseball", "softball"), "es": ("béisbol", "sóftbol"),
+                 "de": ("baseball", "softball"), "it": ("baseball", "softball")}
+        for lang in content.LANGUAGES:
+            text = content.TEXT[lang]
+            for where in (text["hero"]["kicker"], text["hero"]["sub"], text["about"]["p2"]):
+                with self.subTest(lang=lang, text=where[:40]):
+                    for word in words[lang]:
+                        self.assertIn(word, where.lower())
+
 
 if __name__ == "__main__":
     unittest.main()

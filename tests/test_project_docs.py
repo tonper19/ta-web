@@ -135,5 +135,13 @@ class TheVisitorLogWorksTest(unittest.TestCase):
         self.assertNotIn("are the developer's test pings", text)
 
 
+class TheSportIsNamedTest(unittest.TestCase):
+    """16 December 2026: baseball and softball named at the top of the page."""
+
+    def test_the_status_says_the_sport_is_named(self):
+        text = (ROOT / "docs" / "PROJECT_STATUS.md").read_text()
+        self.assertIn("The sport is named where a visitor looks first", text)
+
+
 if __name__ == "__main__":
     unittest.main()
