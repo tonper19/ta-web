@@ -148,5 +148,14 @@ class TheSportIsNamedTest(unittest.TestCase):
         self.assertIn("diamond-core #3033", text)
 
 
+class TheNewHomePagePictureTest(unittest.TestCase):
+    """28 December 2026: the picture beside the headline is Diamond Core's current home page."""
+
+    def test_the_status_says_the_picture_was_changed_and_what_to_upload(self):
+        text = (ROOT / "docs" / "PROJECT_STATUS.md").read_text()
+        self.assertIn("The picture beside the headline is Diamond Core's current home page", text)
+        self.assertIn("`diamond-core.jpg`", text)
+
+
 if __name__ == "__main__":
     unittest.main()

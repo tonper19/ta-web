@@ -217,3 +217,31 @@ class BuildForTestsTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class HeroPictureTest(unittest.TestCase):
+    """The picture beside the headline is Diamond Core's current home page (Tony, 2026-12-28)."""
+
+    @staticmethod
+    def jpeg_size(path):
+        data = path.read_bytes()
+        i = 2
+        while i < len(data):
+            marker, length = data[i + 1], int.from_bytes(data[i + 2:i + 4], "big")
+            if marker in (0xC0, 0xC1, 0xC2):
+                return int.from_bytes(data[i + 7:i + 9], "big"), int.from_bytes(data[i + 5:i + 7], "big")
+            i += 2 + length
+        raise AssertionError(f"no size found in {path}")
+
+    def test_the_page_states_the_real_size_of_the_picture(self):
+        width, height = self.jpeg_size(ROOT / "site" / "static" / "diamond-core.jpg")
+        self.assertEqual(width, 1400)
+        source = (ROOT / "site" / "build.py").read_text(encoding="utf-8")
+        self.assertIn(f'src="diamond-core.jpg" alt="{{e(h[\'shot_alt\'])}}" width="{width}" height="{height}"', source)
+
+    def test_the_description_matches_the_new_home_page(self):
+        # The new picture shows the day's games and the competitions being played now.
+        words = {"en": "being played now", "es": "en juego", "de": "laufenden", "it": "in corso"}
+        for lang, word in words.items():
+            with self.subTest(lang=lang):
+                self.assertIn(word, content.TEXT[lang]["hero"]["shot_alt"])

@@ -14,6 +14,7 @@ internet.
 """
 
 import json
+import re
 import shutil
 import sys
 import tempfile
@@ -239,6 +240,15 @@ class SiteInTheBrowserTest(unittest.TestCase):
                     expect(line).to_be_in_viewport()
                     for word in words:
                         expect(line).to_contain_text(word, ignore_case=True)
+
+    def test_the_new_home_page_picture_loads_beside_the_headline(self):
+        # Tony, 2026-12-28: the picture is Diamond Core's current home page.
+        page = self.open("index.html", locale="en-GB")
+        picture = page.locator(".hero .shot img")
+        expect(picture).to_be_in_viewport()
+        size = picture.evaluate("img => [img.complete, img.naturalWidth, img.naturalHeight]")
+        self.assertEqual(size, [True, 1400, 749])
+        expect(picture).to_have_attribute("alt", re.compile("being played now"))
 
     def test_the_privacy_page_opens_from_the_footer(self):
         page = self.open("it.html", locale="it-IT")
