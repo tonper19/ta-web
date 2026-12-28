@@ -1,5 +1,21 @@
 # Changelog
 
+## Task 14 — The new Diamond Core picture uploaded
+
+**Started:** 2026-12-28 18:53:48 · **Finished:** 2026-12-28 18:58:16 · **Duration:** 00:04:28
+
+Tony: "merged #13, upload it and check".
+
+- Built from master (`c338a6b`); compared with the live site file by file:
+  only `diamond-core.jpg`, `index.html`, `es.html`, `de.html`, `it.html`
+  differed.
+- Tony signed in to one.com himself; the five files were overwritten in the
+  File Manager at 18:57 (Lisbon time). The folder still holds 26 items.
+- Check: all 14 live files are byte-for-byte the built ones;
+  `LIVE_SITE_CHECK=1 python3 -m unittest tests.test_live_site` OK; the page
+  seen in Chrome shows the new picture.
+- `docs/PROJECT_STATUS.md`. Tests: 1 more in `tests/test_project_docs.py`.
+
 ## Task 13 — The new Diamond Core home page beside the headline
 
 **Started:** 2026-12-28 18:50:08 · **Finished:** 2026-12-28 18:52:08 · **Duration:** 00:02:00

@@ -33,9 +33,9 @@ _Last updated: 2026-12-28_
   Technology Artisans SRL"), diamond-core #3033, live since 16:27 UTC.
 - The picture beside the headline is Diamond Core's current home page
   (2026-12-28, Tony): the day's games, the main sections and "Being played
-  now". Its description was rewritten in all four languages. To upload after
-  the merge: `diamond-core.jpg` and the four pages `index.html`, `es.html`,
-  `de.html`, `it.html` from `dist/`.
+  now". Its description was rewritten in all four languages. Uploaded
+  (`diamond-core.jpg` and the four pages `index.html`, `es.html`, `de.html`,
+  `it.html`); live since 2026-12-28 18:57 (Lisbon time).
 - UptimeRobot: "Technology Artisans Website" up; Diamond Core's four checks
   that were falsely red for 54 days are paused (Tony's request).
 

@@ -156,6 +156,11 @@ class TheNewHomePagePictureTest(unittest.TestCase):
         self.assertIn("The picture beside the headline is Diamond Core's current home page", text)
         self.assertIn("`diamond-core.jpg`", text)
 
+    def test_the_status_says_the_picture_is_live(self):
+        text = (ROOT / "docs" / "PROJECT_STATUS.md").read_text()
+        self.assertIn("live since 2026-12-28 18:57", text)
+        self.assertNotIn("To upload after\n  the merge: `diamond-core.jpg`", text)
+
 
 if __name__ == "__main__":
     unittest.main()
