@@ -1,6 +1,6 @@
 # Project status
 
-_Last updated: 2026-12-16_
+_Last updated: 2026-12-28_
 
 ## Current state
 
@@ -31,6 +31,11 @@ _Last updated: 2026-12-16_
   softball, in all four languages; live since 2026-12-16 16:48 (Lisbon
   time). Diamond Core's footer links back to the site ("A product of
   Technology Artisans SRL"), diamond-core #3033, live since 16:27 UTC.
+- The picture beside the headline is Diamond Core's current home page
+  (2026-12-28, Tony): the day's games, the main sections and "Being played
+  now". Its description was rewritten in all four languages. To upload after
+  the merge: `diamond-core.jpg` and the four pages `index.html`, `es.html`,
+  `de.html`, `it.html` from `dist/`.
 - UptimeRobot: "Technology Artisans Website" up; Diamond Core's four checks
   that were falsely red for 54 days are paused (Tony's request).
 
@@ -49,6 +54,7 @@ _Last updated: 2026-12-16_
 | Browser tests (Playwright) against a stand-in for Diamond Core | 2026-12-15 |
 | Outside watch: UptimeRobot checks https://technology-artisans.eu every 5 minutes and e-mails Tony | 2026-12-15 |
 | Baseball and softball named at the top of every page and in "About us" | 2026-12-16 |
+| Picture beside the headline: Diamond Core's current home page (1400 × 749) | 2026-12-28 |
 | Visitor log: every page view hands Diamond Core a visit slip, filed in its SQLite Visitors Logbook (`company_site_visits`, views 16–19; 90 days, no backup) | 2026-12-15 |
 
 ## Known limitations

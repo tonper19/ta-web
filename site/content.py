@@ -61,7 +61,7 @@ TEXT["en"] = {
                "shared by your federation, your clubs and your public.",
         "cta_dc": "Discover Diamond Core",
         "cta_contact": "Talk to us",
-        "shot_alt": "The Diamond Core home page: the week's games and the modules of the platform",
+        "shot_alt": "The Diamond Core home page: the day's games, the main sections and the competitions being played now",
     },
     "why": {
         "label": "Why Diamond Core",
@@ -174,7 +174,7 @@ TEXT["es"] = {
                "sistema que comparten su federación, sus clubes y su público.",
         "cta_dc": "Descubra Diamond Core",
         "cta_contact": "Hable con nosotros",
-        "shot_alt": "La página de inicio de Diamond Core: los partidos de la semana y los módulos de la plataforma",
+        "shot_alt": "La página de inicio de Diamond Core: los partidos del día, las secciones principales y las competiciones en juego",
     },
     "why": {
         "label": "Por qué Diamond Core",
@@ -288,7 +288,7 @@ TEXT["de"] = {
                "Ihr Verband, Ihre Vereine und Ihr Publikum gemeinsam nutzen.",
         "cta_dc": "Diamond Core entdecken",
         "cta_contact": "Sprechen Sie mit uns",
-        "shot_alt": "Die Startseite von Diamond Core: die Spiele der Woche und die Module der Plattform",
+        "shot_alt": "Die Startseite von Diamond Core: die Spiele des Tages, die wichtigsten Bereiche und die laufenden Wettbewerbe",
     },
     "why": {
         "label": "Warum Diamond Core",
@@ -403,7 +403,7 @@ TEXT["it"] = {
                "condiviso da federazione, società e pubblico.",
         "cta_dc": "Scopri Diamond Core",
         "cta_contact": "Parla con noi",
-        "shot_alt": "La pagina iniziale di Diamond Core: le partite della settimana e i moduli della piattaforma",
+        "shot_alt": "La pagina iniziale di Diamond Core: le partite del giorno, le sezioni principali e le competizioni in corso",
     },
     "why": {
         "label": "Perché Diamond Core",

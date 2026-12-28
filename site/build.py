@@ -120,7 +120,7 @@ def home_page(lang: str, contact_endpoint: str, numbers_endpoint: str, turnstile
         <a class="button ghost" href="#contact">{e(h['cta_contact'])}</a>
       </p>
     </div>
-    <figure class="shot"><img src="diamond-core.jpg" alt="{e(h['shot_alt'])}" width="1400" height="695"></figure>
+    <figure class="shot"><img src="diamond-core.jpg" alt="{e(h['shot_alt'])}" width="1400" height="749"></figure>
   </div>
 </section>
 

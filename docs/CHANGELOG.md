@@ -1,5 +1,24 @@
 # Changelog
 
+## Task 13 — The new Diamond Core home page beside the headline
+
+**Started:** 2026-12-28 18:50:08 · **Finished:** 2026-12-28 18:52:08 · **Duration:** 00:02:00
+
+Tony: "Change the current picture by the new Diamond Core landing page
+picture".
+
+- `site/static/diamond-core.jpg` is now Tony's screenshot of Diamond Core's
+  home page (the day's games, the six main sections, "My Teams", "Being
+  played now"), with the browser's scroll bar cut off, made 1400 × 749
+  (96 KB, was 1400 × 695, 142 KB). The page states the new size.
+- Its description for screen readers, in all four languages, now says what
+  the new picture shows.
+- Tests: `tests/test_site_build.py` (2 new: the stated size is the real one;
+  the description matches), `tests/test_site_e2e.py` (1 new: the picture
+  loads in full beside the headline), `tests/test_project_docs.py` (1 new).
+- Upload after the merge: `diamond-core.jpg` and the four pages
+  `index.html`, `es.html`, `de.html`, `it.html` from `dist/`.
+
 ## Task 12 — The baseball and softball pages uploaded
 
 **Started:** 2026-12-16 16:45:18 · **Finished:** 2026-12-16 16:49:54 · **Duration:** 00:04:36
